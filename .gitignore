@@ -56,3 +56,6 @@ artifact_token.txt
 credentials*.json
 secrets*.json
 *secrets*.json
+
+# Playwright MCP session output
+.playwright-mcp/

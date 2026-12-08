@@ -208,7 +208,7 @@ function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
 export const sidebarMenuButtonClass =
   "flex w-full items-center gap-2 overflow-hidden rounded-md px-2 py-2 text-left text-[0.75rem] font-medium uppercase tracking-wide text-foreground-secondary no-underline outline-none transition-colors hover:bg-black/[0.04] hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary";
 
-export const sidebarMenuButtonActiveClass = "bg-primary/12 text-foreground-accent font-semibold border-l-2 border-primary";
+export const sidebarMenuButtonActiveClass = "bg-shell-panel text-foreground-accent font-semibold border-l-2 border-primary";
 
 const sidebarMenuButtonVariants = {
   default: sidebarMenuButtonClass,

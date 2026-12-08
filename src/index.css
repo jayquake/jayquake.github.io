@@ -28,7 +28,7 @@
   --text-accent: 172 80% 24%;
 
   --status-pass: 160 84% 26%;
-  --status-fail: 0 72% 48%;
+  --status-fail: 0 72% 45%;
   --status-warn: 32 100% 30%;
   --status-info: 211 70% 44%;
 
@@ -160,6 +160,14 @@ body:not(.app-ready) #root {
   border-width: 0;
   border-style: solid;
   border-color: hsl(var(--border-default));
+}
+
+/*
+ * Fixtures must not inherit app typography tweaks. Before #6 they computed
+ * letter-spacing: normal; the body's 0.00938em would otherwise leak in.
+ */
+[data-fixture] {
+  letter-spacing: normal;
 }
 
 select,

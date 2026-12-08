@@ -39,7 +39,7 @@ const RuleRow = memo(function RuleRow({ rule, selected, layout, hrefs }) {
 
   if (!isLibrary) {
     return (
-      <TableRow data-state={selected ? "selected" : undefined} className="relative">
+      <TableRow data-state={selected ? "selected" : undefined} className="relative data-[state=selected]:bg-shell-panel">
         <TableCell className={cn("relative p-0", selected && "shadow-[inset_3px_0_0_hsl(var(--primary))]")}>
           <RouterLink
             to={rulePath}
@@ -74,7 +74,7 @@ const RuleRow = memo(function RuleRow({ rule, selected, layout, hrefs }) {
   }
 
   return (
-    <TableRow data-state={selected ? "selected" : undefined}>
+    <TableRow data-state={selected ? "selected" : undefined} className="data-[state=selected]:bg-shell-panel">
       <TableCell className={cn("max-w-0 p-0", selected && "shadow-[inset_2px_0_0_hsl(var(--primary))]")}>
         <RouterLink
           to={rulePath}
@@ -254,7 +254,7 @@ export default function EngineRulesTable({
                 </div>
               </div>
               <div className="flex flex-wrap gap-2 lg:justify-end">
-                <RouterLink to="/test-runner/library" className="inline-flex h-9 items-center gap-2 border border-primary bg-primary px-3 font-mono text-[0.72rem] font-semibold uppercase tracking-[0.1em] text-white no-underline transition-colors hover:bg-foreground-accent">
+                <RouterLink to="/test-runner/library" className="inline-flex h-9 items-center gap-2 border border-primary bg-primary px-3 font-mono text-[0.75rem] font-semibold uppercase tracking-[0.1em] text-primary-foreground no-underline transition-colors hover:bg-foreground-accent">
                   <Play className="size-3.5" aria-hidden="true" />
                   Run tests
                   <ArrowRight className="size-3.5" aria-hidden="true" />

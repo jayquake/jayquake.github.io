@@ -124,7 +124,7 @@ function RuleNode({ rule, isOpen, onToggleRule, onCloseMobile }) {
         className={cn(
           "relative flex min-h-[26px] items-center rounded-sm py-0.5",
           isOpen ? "mx-1 pl-2" : "pl-2",
-          rule.active && "bg-primary/10"
+          rule.active && "bg-shell-panel shadow-[inset_2px_0_0_hsl(var(--primary))]"
         )}
       >
         {rule.active && rule.type === "engine" ? (
@@ -367,7 +367,7 @@ export default function RuleTreeSidebar({
             className={cn(
               "flex w-full items-center text-left no-underline text-inherit",
               isOpen ? "min-h-10 py-2 pl-4" : "min-h-11 justify-center py-2",
-              isDashboardActive && "bg-primary/10"
+              isDashboardActive && "bg-shell-panel shadow-[inset_2px_0_0_hsl(var(--primary))]"
             )}
           >
             <LayoutDashboard className={cn("text-foreground-secondary", isOpen ? "mr-2 size-5" : "size-5")} />

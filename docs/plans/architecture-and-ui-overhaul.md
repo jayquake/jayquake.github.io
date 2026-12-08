@@ -1,7 +1,7 @@
 # Architecture + UI/UX overhaul: master plan
 
 > The single source of truth for this effort. Update it whenever a decision is made or an iteration lands, so nobody has to reconstruct it from memory.
-> Started 2026-11-09. Last updated 2026-11-24.
+> Started 2026-11-09. Last updated 2026-12-08.
 
 ## Goal
 
@@ -31,7 +31,7 @@ Overhaul the RAIDEN audit-rules UI/UX on **shadcn/Tailwind** and **remove MUI en
 | 3 | Rule tree model | `refactor/arch-03-rule-tree` | [#28](https://github.com/jayquake/jayquake.github.io/pull/28) → main | ✅ merged |
 | 5 | Example page adapter | `main` | — | ✅ on main, verified |
 | 4 | Example audit module | `main` | — | ✅ on main, verified |
-| 6 | Design tokens + MUI removal + dark mode | `main` | — | 🚧 in progress (all in one pass) |
+| 6 | Design tokens + MUI removal + dark mode | `main` | — | ✅ on main, verified |
 
 #24 merged; #1, 2a and 2b then fast-forwarded onto `origin/main` directly, so #25–#27 were closed (2026-11-24) with a note that their commits landed on `main` directly. From #3 on, each iteration branches off `main` and its PR targets `main`.
 
@@ -179,17 +179,28 @@ Verification:
 - Per-rule health stays in `ruleTree.healthFromResults` / `useRuleHealth` (#3).
 - Verification: 11 new Jest tests (policy + migration); same build/DOM parity as #5.
 
-## ⏳ #6: Design tokens + MUI removal + dark mode
+## ✅ #6: Design tokens + MUI removal + dark mode
 
-- One token source that emits CSS variables for light and dark. The severity family maps impact → label → colour once.
-- Remove hard-coded `#00a38d` and similar values.
-- **Remove MUI**: migrate every MUI app page to shadcn and rewrite MUI fixtures with identical DOM and a11y behaviour.
-- Delete `theme.ts` once MUI is gone, and replace `theme.test.ts` with a token contrast and parity test.
+Landed in `5efaa2bc` (tokens, dark toggle, primitives), `cb0c09f7` and `e2b0694b` (every MUI page migrated per `mui-to-shadcn-guide.md`, `@mui`/`@emotion` removed, `theme.ts` deleted). Close-out (2026-12-08):
+- [x] One token source in `src/index.css` (light `:root` + `[data-theme="dark"]`); `src/theme/severity.ts` maps impact → label → colour once. `src/theme/tokens.test.js` replaces `theme.test.ts`: parity, text/status/severity contrast on every surface, **status text on its own 10% tint** (new), 12px floor.
+- [x] Last app hex literals gone (`RaidenLogo` mark now uses `--primary`/`--primary-bright` and `currentColor`).
+- [x] **Fixed: body `letter-spacing: 0.00938em` leaked into every fixture** (they computed `normal` before #6). `[data-fixture] { letter-spacing: normal }`.
+- [x] Fixed light contrast: `--status-fail` L48 → L45 (fail chip on its tint was 4.45:1); active tree rows, the sidebar nav and the selected engine-table row use `bg-shell-panel` + a primary edge instead of a primary tint over grey (4.22–4.44:1); the home "Run tests" link used `text-white` on primary (3.17:1 in dark) and 11.5px text.
+- [x] Untracked 70 committed `.playwright-mcp/` session files and gitignored the folder.
+- Deleted fixtures `Keyboard/.../noninteractivetabSuccess.jsx` and `popupfocusSuccess.jsx` were unreferenced duplicates (routes import `Popup-focusSuccess`).
+
+Verification (vs the pre-#6 build `build-0504`):
+- [x] Build exit 0 (306 pages, 4 known skips). Jest **220 passed**. `flows03.js` **16/16**.
+- [x] New `scripts/verify/axeparity.js`: axe scoped to every `section[data-audit-example]`, keyed by rule + impact + node HTML. **508 routes: 4 diffs, 65 load errors on both builds** (the known timeouts). The 4 are colour-contrast on `position: fixed` fixture content (`region-footer-mismatch_success`, `region-footer-misuse_{success,failure}`, `focus-not-obscured-footer_success`): computed colours are identical on the node and every ancestor; axe resolves fixed elements against whatever is under them in the viewport, which moved with the new app layout. Accepted.
+- [x] `fixtureparity.js`: fixture HTML identical everywhere; the only computed-style diffs left are the app's legacy `.list-item` tint (background/border, now from the light status tokens), 167 routes.
+- [x] `themecheck.js` light + dark on 13 pages: **no colour-contrast violations in either theme**, and no violation type that the pre-#6 build didn't already have (13/13 pages).
+- Known, not #6: `tsc --noEmit` has 3 pre-existing errors in `shared/` (`TestRunSummary.ts`, `TestProgressMonitor.ts`); target-size on the tree's rule-action toggles and home (16) is pre-existing (UI backlog).
 
 ---
 
 ## UI/UX backlog (fold into the iteration that touches the area)
 
+- **Target size:** the rule tree's expand/collapse action toggles and 16 controls on `/` fail axe `target-size` (24×24) in both themes.
 - **Navigation:** convert the remaining non-anchor navigation to real links (all in live MUI pages):
   - `UnifiedRulePage` (5 `navigate()` card and button actions)
   - `ExampleCard` (a clickable `<span>` "Open in Rule Lab")
@@ -215,7 +226,7 @@ Verification:
 4. **Flow checks:** a Playwright script of the iteration's user-visible behaviour against the built app.
 5. Check that `public/engine-rules.json` didn't pick up `generatedAt` churn before committing (until 2b fixes it).
 
-Verification scripts live in `scripts/verify/` (`crawl.js`, `reach.js`, `textdiff.js`, `flows01.js`, `verify*.sh`, `crawl-legacy-redirects.js`). Outputs and copied builds stay gitignored under `scripts/verify/out/` and `scripts/verify/baseline/`.
+Verification scripts live in `scripts/verify/` (`crawl.js`, `reach.js`, `textdiff.js`, `flows01.js`, `flows03.js`, `domparity.js`, `fixtureparity.js`, `axeparity.js`, `themecheck.js`, `verify*.sh`, `crawl-legacy-redirects.js`). Don't serve on 5060/5061: Chrome blocks them (`ERR_UNSAFE_PORT`). Outputs and copied builds stay gitignored under `scripts/verify/out/` and `scripts/verify/baseline/`.
 
 ## Reference facts
 

@@ -76,6 +76,18 @@ describe.each([
     }
   );
 
+  // Status chips and alerts put `text-status-x` on `bg-status-x/10` over a panel.
+  test.each(STATUS.flatMap((t) => ["shell-panel", "shell-elevated"].map((s) => [t, s])))(
+    "%s on its own 10%% tint over %s >= 4.5",
+    (t, s) => {
+      const fg = hslToRgb(vars[t]);
+      const bg = hslToRgb(vars[s]);
+      const tint = fg.map((c, i) => c * 0.1 + bg[i] * 0.9);
+      const [x, y] = [luminance(fg), luminance(tint)].sort((m, n) => n - m);
+      expect((x + 0.05) / (y + 0.05)).toBeGreaterThanOrEqual(4.5);
+    }
+  );
+
   test("on-accent text on primary >= 4.5 (filled buttons, active tabs)", () => {
     expect(contrast(vars["on-accent"], vars.primary)).toBeGreaterThanOrEqual(4.5);
   });
