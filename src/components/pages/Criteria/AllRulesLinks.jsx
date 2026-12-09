@@ -7,6 +7,7 @@ import GlassSpinner, { GlassSkeleton } from "../../util/GlassSpinner";
 import { Progress } from "../../ui/progress";
 
 const UnifiedRulePage = lazy(() => import("../../layout/UnifiedRulePage"));
+const RuleNotFound = lazy(() => import("../../routes/RuleNotFound"));
 
 function AllRulesWithRoutes({ filters }) {
   const { showLoading, hideLoading } = useLoading();
@@ -129,6 +130,14 @@ function AllRulesWithRoutes({ filters }) {
           }
         />
       ))}
+      <Route
+        path="*"
+        element={
+          <React.Suspense fallback={null}>
+            <RuleNotFound />
+          </React.Suspense>
+        }
+      />
     </Routes>
   );
 }

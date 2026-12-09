@@ -1,4 +1,4 @@
-import { ArrowRight, FileText, FlaskConical, Layers3, PanelRight, Play, ShieldCheck, X } from "lucide-react";
+import { ArrowRight, FileText, FlaskConical, Layers3, PanelRight, Play, ShieldCheck, SlidersHorizontal, X } from "lucide-react";
 import { memo, useCallback } from "react";
 import { Link as RouterLink } from "react-router-dom";
 import { HudMotion } from "../../motion/HudMotion";
@@ -9,6 +9,7 @@ import { Skeleton } from "../../ui/skeleton";
 import { Spinner } from "../../ui/spinner";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "../../ui/table";
 import { Button } from "../../ui/button";
+import { Popover, PopoverContent, PopoverTrigger } from "../../ui/popover";
 import { cn } from "../../../lib/utils";
 import { prefetchEngineExample } from "../../../utils/engineExampleUtils";
 import { useLibraryLocation, useLibrarySearchInput } from "../../../hooks/useLibraryLocation";
@@ -120,14 +121,14 @@ const RuleRow = memo(function RuleRow({ rule, selected, layout, hrefs }) {
           <RouterLink
             to={successPath}
             onMouseDown={() => prefetchEngineExample(slug, "success")}
-            className="font-mono text-[0.75rem] text-foreground-accent no-underline hover:underline"
+            className="inline-flex min-h-6 items-center font-mono text-[0.75rem] text-foreground-accent no-underline hover:underline"
           >
             Success
           </RouterLink>
           <RouterLink
             to={failurePath}
             onMouseDown={() => prefetchEngineExample(slug, "failure")}
-            className="font-mono text-[0.75rem] text-status-fail no-underline hover:underline"
+            className="inline-flex min-h-6 items-center font-mono text-[0.75rem] text-status-fail no-underline hover:underline"
           >
             Failure
           </RouterLink>
@@ -139,28 +140,10 @@ const RuleRow = memo(function RuleRow({ rule, selected, layout, hrefs }) {
 
 const capitalize = (v) => v.charAt(0).toUpperCase() + v.slice(1);
 
-/** Search + the five library filters, bound to the URL via the library location module. */
-function LibraryFilterBar({ layout, wcagLevels, wcagCriteriaIds }) {
-  const { query, setFilter, clearFilters } = useLibraryLocation();
-  const [search, setSearch] = useLibrarySearchInput();
-  const { filters } = query;
-  const activeCount = activeFilterCount(filters);
-  const isLibrary = layout === "library";
-
+/** The five library filters (native selects), bound to the URL. */
+function FilterControls({ filters, setFilter, wcagLevels, wcagCriteriaIds }) {
   return (
-    <div
-      className={cn(
-        "grid grid-cols-2 items-stretch gap-2",
-        isLibrary ? "sm:grid-cols-3 lg:grid-cols-[minmax(0,2fr)_repeat(5,minmax(0,1fr))_auto]" : "sm:grid-cols-3"
-      )}
-    >
-      <SearchField
-        containerClassName={cn("col-span-2", isLibrary ? "sm:col-span-3 lg:col-span-1" : "sm:col-span-3")}
-        placeholder="Search rules…"
-        value={search}
-        onValueChange={setSearch}
-        aria-label="Search rules"
-      />
+    <>
       <FilterSelect label="Filter by category" value={filters.category} onChange={(v) => setFilter("category", v)}>
         <option value="all">All categories</option>
         {LIBRARY_CATEGORIES.map((cat) => (
@@ -198,12 +181,68 @@ function LibraryFilterBar({ layout, wcagLevels, wcagCriteriaIds }) {
         <option value="yes">Has legacy</option>
         <option value="no">No legacy</option>
       </FilterSelect>
-      {activeCount > 0 ? (
-        <Button type="button" variant="ghost" size="sm" onClick={clearFilters} className="h-9 justify-self-start">
-          <X className="size-3.5" />
-          Clear filters ({activeCount})
-        </Button>
-      ) : null}
+    </>
+  );
+}
+
+/**
+ * Search + the five library filters. The library layout shows them inline; the
+ * compact layout (rule page, next to the detail panel) folds them into a
+ * "Filters (n)" popover so the search stays visible.
+ */
+function LibraryFilterBar({ layout, wcagLevels, wcagCriteriaIds }) {
+  const { query, setFilter, clearFilters } = useLibraryLocation();
+  const [search, setSearch] = useLibrarySearchInput();
+  const { filters } = query;
+  const activeCount = activeFilterCount(filters);
+  const controls = (
+    <FilterControls filters={filters} setFilter={setFilter} wcagLevels={wcagLevels} wcagCriteriaIds={wcagCriteriaIds} />
+  );
+  const clearButton =
+    activeCount > 0 ? (
+      <Button type="button" variant="ghost" size="sm" onClick={clearFilters} className="h-9 justify-self-start">
+        <X className="size-3.5" aria-hidden="true" />
+        Clear filters ({activeCount})
+      </Button>
+    ) : null;
+
+  if (layout !== "library") {
+    return (
+      <div className="flex items-stretch gap-2">
+        <SearchField
+          containerClassName="min-w-0 flex-1"
+          placeholder="Search rules…"
+          value={search}
+          onValueChange={setSearch}
+          aria-label="Search rules"
+        />
+        <Popover>
+          <PopoverTrigger asChild>
+            <Button type="button" variant={activeCount > 0 ? "default" : "outline"} className="h-9 shrink-0">
+              <SlidersHorizontal className="size-3.5" aria-hidden="true" />
+              {activeCount > 0 ? `Filters (${activeCount})` : "Filters"}
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent align="end" className="flex w-64 flex-col gap-2" aria-label="Rule filters">
+            {controls}
+            {clearButton}
+          </PopoverContent>
+        </Popover>
+      </div>
+    );
+  }
+
+  return (
+    <div className="grid grid-cols-2 items-stretch gap-2 sm:grid-cols-3 lg:grid-cols-[minmax(0,2fr)_repeat(5,minmax(0,1fr))_auto]">
+      <SearchField
+        containerClassName="col-span-2 sm:col-span-3 lg:col-span-1"
+        placeholder="Search rules…"
+        value={search}
+        onValueChange={setSearch}
+        aria-label="Search rules"
+      />
+      {controls}
+      {clearButton}
     </div>
   );
 }
@@ -218,6 +257,7 @@ export default function EngineRulesTable({
   loading = false,
   detailOpen,
   onToggleDetail,
+  toggleRef,
 }) {
   const isLibrary = layout === "library";
   const { query, hrefs, clearFilters, setSearch } = useLibraryLocation();
@@ -291,6 +331,7 @@ export default function EngineRulesTable({
             </p>
             {onToggleDetail ? (
               <Button
+                ref={toggleRef}
                 type="button"
                 variant={detailOpen ? "default" : "outline"}
                 size="sm"

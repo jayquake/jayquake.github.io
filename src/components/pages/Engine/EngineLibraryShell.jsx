@@ -1,21 +1,22 @@
-import { useEffect } from "react";
-import { Navigate, useNavigate, useParams } from "react-router-dom";
+import { useEffect, useRef } from "react";
+import { Navigate, useParams } from "react-router-dom";
 import { useEngineRuleFull } from "../../../hooks/useEngineRuleFull";
 import { useLibraryLocation } from "../../../hooks/useLibraryLocation";
 import { engineRule } from "../../../lib/libraryLocation";
 import { useMatchMedia } from "../../../hooks/useMatchMedia";
 import { prefetchEngineExample } from "../../../utils/engineExampleUtils";
 import { HudPresence } from "../../motion/HudMotion";
+import { Dialog, DialogContent, DialogTitle } from "../../ui/dialog";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "../../ui/resizable";
 import LibraryLoadingShell from "./LibraryLoadingShell";
 import EngineRuleDetailPane from "./EngineRuleDetailPane";
+import RuleNotFound from "../../routes/RuleNotFound";
 import EngineRulesTable from "./EngineRulesTable";
 import { DEFAULT_RULE_ID } from "./engineLibraryUtils";
 import { useEngineLibraryRules } from "./useEngineLibraryRules";
 
 export default function EngineLibraryShell() {
   const { ruleId: paramRuleId } = useParams();
-  const navigate = useNavigate();
   const isMobile = useMatchMedia("(max-width: 899px)");
   const { query, hrefs, setDetailOpen } = useLibraryLocation();
   const { detailOpen } = query;
@@ -33,11 +34,23 @@ export default function EngineLibraryShell() {
       ? selectedRule
       : indexRule;
 
+  // Desktop panel focus: opening moves focus into the panel, closing returns it to
+  // the toggle. Not on first render (deep links keep focus where the page puts it).
+  // The mobile sheet is a Radix dialog, which manages its own focus.
+  const toggleRef = useRef(null);
+  const paneRef = useRef(null);
+  const prevDetailOpen = useRef(detailOpen);
   useEffect(() => {
-    if (paramRuleId && !indexRule && !library.loading) {
-      navigate(hrefs.home(), { replace: true });
+    const was = prevDetailOpen.current;
+    prevDetailOpen.current = detailOpen;
+    if (was === detailOpen || isMobile) return undefined;
+    if (!detailOpen) {
+      toggleRef.current?.focus();
+      return undefined;
     }
-  }, [paramRuleId, indexRule, library.loading, navigate, hrefs]);
+    const frame = requestAnimationFrame(() => paneRef.current?.focus());
+    return () => cancelAnimationFrame(frame);
+  }, [detailOpen, isMobile]);
 
   useEffect(() => {
     if (!selectedRuleId || typeof window === "undefined") return undefined;
@@ -59,7 +72,7 @@ export default function EngineLibraryShell() {
   }
 
   if (!indexRule) {
-    return null;
+    return <RuleNotFound ruleId={paramRuleId} />;
   }
 
   const showDetailPanel = !isMobile && detailOpen;
@@ -82,6 +95,7 @@ export default function EngineLibraryShell() {
             loading={library.loading}
             detailOpen={detailOpen}
             onToggleDetail={() => setDetailOpen(!detailOpen)}
+            toggleRef={toggleRef}
           />
         </ResizablePanel>
 
@@ -89,13 +103,22 @@ export default function EngineLibraryShell() {
           <>
             <ResizableHandle withHandle />
             <ResizablePanel id="rule-detail" order={2} defaultSize={42} minSize={28} maxSize={55}>
-              <div className="flex h-full min-h-0 flex-col overflow-hidden border-l border-border bg-shell-elevated">
+              <div
+                className="flex h-full min-h-0 flex-col overflow-hidden border-l border-border bg-shell-elevated"
+                onKeyDown={(event) => {
+                  if (event.key === "Escape" && !event.defaultPrevented) {
+                    event.preventDefault();
+                    setDetailOpen(false);
+                  }
+                }}
+              >
                 <HudPresence presenceKey={selectedRuleId} variant="slideX" transitionPreset="detail">
                   <EngineRuleDetailPane
                     rule={detailRule}
                     collapsed={false}
                     onToggleCollapse={() => setDetailOpen(false)}
                     side="right"
+                    focusRef={paneRef}
                   />
                 </HudPresence>
               </div>
@@ -104,25 +127,26 @@ export default function EngineLibraryShell() {
         ) : null}
       </ResizablePanelGroup>
 
-      {isMobile && detailOpen ? (
-        <div className="fixed inset-0 z-40 md:hidden">
-          <button
-            type="button"
-            className="absolute inset-0 bg-black/40"
-            aria-label="Close rule detail"
-            onClick={() => setDetailOpen(false)}
+      <Dialog open={isMobile && detailOpen} onOpenChange={(open) => (open ? null : setDetailOpen(false))}>
+        <DialogContent
+          hideClose
+          aria-describedby={undefined}
+          className="bottom-0 left-0 top-auto max-h-[82vh] w-full translate-x-0 translate-y-0 gap-0 overflow-hidden rounded-t-xl border-x-0 border-b-0 p-0"
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            toggleRef.current?.focus();
+          }}
+        >
+          <DialogTitle className="sr-only">Rule description</DialogTitle>
+          <EngineRuleDetailPane
+            rule={detailRule}
+            collapsed={false}
+            onToggleCollapse={() => setDetailOpen(false)}
+            compact
+            side="right"
           />
-          <div className="absolute inset-x-0 bottom-0 max-h-[82vh] overflow-hidden rounded-t-xl border-t border-border bg-shell-elevated shadow-xl">
-            <EngineRuleDetailPane
-              rule={detailRule}
-              collapsed={false}
-              onToggleCollapse={() => setDetailOpen(false)}
-              compact
-              side="right"
-            />
-          </div>
-        </div>
-      ) : null}
+        </DialogContent>
+      </Dialog>
     </>
   );
 }

@@ -146,9 +146,9 @@ function RuleNode({ rule, isOpen, onToggleRule, onCloseMobile }) {
             type="button"
             onClick={handleToggle}
             aria-label={rule.showActions ? "Collapse rule actions" : "Expand rule actions"}
-            className="mr-0.5 flex size-4 shrink-0 items-center justify-center text-foreground-secondary"
+            className="-ml-1 flex size-6 shrink-0 items-center justify-center rounded-sm text-foreground-secondary hover:bg-hover/[0.06]"
           >
-            {rule.showActions ? <ChevronDown className="size-3" /> : <ChevronRight className="size-3" />}
+            {rule.showActions ? <ChevronDown className="size-3.5" aria-hidden="true" /> : <ChevronRight className="size-3.5" aria-hidden="true" />}
           </button>
         ) : null}
         <RouterLink

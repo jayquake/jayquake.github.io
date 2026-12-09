@@ -51,6 +51,7 @@ test("filter controls reflect the URL and both layouts show all five filters", (
   const category = ENGINE_RULE_CATEGORIES[0].id;
   for (const layout of ["library", "compact"]) {
     const { unmount } = renderTable({ layout, url: `/?category=${category}&impact=serious&level=AA&wcag=4.1.2&legacy=1` });
+    if (layout === "compact") fireEvent.click(screen.getByRole("button", { name: "Filters (5)" }));
     expect(screen.getByRole("combobox", { name: "Filter by category" })).toHaveValue(category);
     expect(screen.getByRole("combobox", { name: "Filter by impact" })).toHaveValue("serious");
     expect(screen.getByRole("combobox", { name: "Filter by WCAG level" })).toHaveValue("AA");
@@ -108,4 +109,14 @@ test("search keeps spaces while typing and writes the trimmed query after a debo
   } finally {
     jest.useRealTimers();
   }
+});
+
+test("compact layout folds the filters into a popover and keeps search visible", () => {
+  renderTable({ layout: "compact", url: "/?q=alt" });
+  expect(screen.getByRole("searchbox", { name: "Search rules" })).toBeInTheDocument();
+  expect(screen.queryByRole("combobox", { name: "Filter by impact" })).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Filters" }));
+  fireEvent.change(screen.getByRole("combobox", { name: "Filter by impact" }), { target: { value: "critical" } });
+  expect(currentUrl()).toBe("/?q=alt&impact=critical");
+  expect(screen.getByRole("button", { name: "Filters (1)" })).toBeInTheDocument();
 });

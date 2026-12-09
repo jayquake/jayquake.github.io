@@ -21,6 +21,7 @@ export default function EngineRuleDetailPane({
   onToggleCollapse,
   compact = false,
   side = "left",
+  focusRef,
 }) {
   const CloseIcon = side === "right" ? ChevronRight : ChevronLeft;
   const { hrefs } = useLibraryLocation();
@@ -50,7 +51,13 @@ export default function EngineRuleDetailPane({
   }
 
   return (
-    <div className={`flex h-full w-full min-w-0 flex-col overflow-hidden bg-shell-elevated text-left`}>
+    <div
+      ref={focusRef}
+      tabIndex={-1}
+      role="region"
+      aria-labelledby="rule-detail-title"
+      className="flex h-full w-full min-w-0 flex-col overflow-hidden bg-shell-elevated text-left outline-none"
+    >
       <div className="flex w-full shrink-0 items-start justify-start gap-2 border-b border-border bg-shell-panel px-4 py-3 sm:px-5">
         <div className="min-w-0 flex-1 pr-2">
           <p className={sectionLabelClass}>Rule description</p>
@@ -60,7 +67,7 @@ export default function EngineRuleDetailPane({
           >
             [ {slug} ]
           </RouterLink>
-          <h2 className="text-left text-[0.85rem] font-semibold leading-snug text-foreground [overflow-wrap:break-word] sm:text-[0.95rem]">
+          <h2 id="rule-detail-title" className="text-left text-[0.85rem] font-semibold leading-snug text-foreground [overflow-wrap:break-word] sm:text-[0.95rem]">
             {rule.title}
           </h2>
         </div>

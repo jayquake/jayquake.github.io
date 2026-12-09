@@ -38,7 +38,10 @@ const url = (page) => { const u = new URL(page.url()); return u.pathname + u.sea
   await firstRule.click();
   await page.waitForURL(/\/engine\//);
   check("filters survive opening a rule", /impact=minor/.test(url(page)), url(page));
+  check("compact Filters button shows the active count", await page.getByRole("button", { name: "Filters (1)" }).isVisible());
+  await page.getByRole("button", { name: "Filters (1)" }).click();
   check("compact layout shows impact filter set", (await page.getByRole("combobox", { name: "Filter by impact" }).inputValue()) === "minor");
+  await page.keyboard.press("Escape");
   check("detail panel open by default", await page.getByRole("button", { name: "Close description panel" }).isVisible());
 
   // 3. close panel → detail=closed; reopen removes it
@@ -70,9 +73,12 @@ const url = (page) => { const u = new URL(page.url()); return u.pathname + u.sea
   await m.goto(`${base}/`, { waitUntil: "networkidle" });
   await m.locator("tbody tr").first().getByRole("link").first().click();
   await m.waitForURL(/\/engine\//);
-  check("mobile sheet opens on rule tap", await m.getByRole("button", { name: "Close rule detail" }).isVisible());
-  await m.getByRole("button", { name: "Close rule detail" }).click({ position: { x: 20, y: 20 } });
-  check("mobile sheet closes and writes detail=closed", /detail=closed/.test(url(m)), url(m));
+  const sheet = m.getByRole("dialog", { name: "Rule description" });
+  check("mobile sheet opens on rule tap", await sheet.isVisible());
+  // Tap the overlay outside the sheet (top of the screen).
+  await m.mouse.click(20, 20);
+  await m.waitForTimeout(200);
+  check("mobile sheet closes and writes detail=closed", (await sheet.count()) === 0 && /detail=closed/.test(url(m)), url(m));
 
   check("no page errors", errors.length === 0, errors.slice(0, 3).join(" | "));
   await browser.close();

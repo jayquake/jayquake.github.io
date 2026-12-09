@@ -1,7 +1,7 @@
 # Architecture + UI/UX overhaul: master plan
 
 > The single source of truth for this effort. Update it whenever a decision is made or an iteration lands, so nobody has to reconstruct it from memory.
-> Started 2026-11-09. Last updated 2026-12-08.
+> Started 2026-11-09. Last updated 2026-12-09.
 
 ## Goal
 
@@ -194,29 +194,25 @@ Verification (vs the pre-#6 build `build-0504`):
 - [x] New `scripts/verify/axeparity.js`: axe scoped to every `section[data-audit-example]`, keyed by rule + impact + node HTML. **508 routes: 4 diffs, 65 load errors on both builds** (the known timeouts). The 4 are colour-contrast on `position: fixed` fixture content (`region-footer-mismatch_success`, `region-footer-misuse_{success,failure}`, `focus-not-obscured-footer_success`): computed colours are identical on the node and every ancestor; axe resolves fixed elements against whatever is under them in the viewport, which moved with the new app layout. Accepted.
 - [x] `fixtureparity.js`: fixture HTML identical everywhere; the only computed-style diffs left are the app's legacy `.list-item` tint (background/border, now from the light status tokens), 167 routes.
 - [x] `themecheck.js` light + dark on 13 pages: **no colour-contrast violations in either theme**, and no violation type that the pre-#6 build didn't already have (13/13 pages).
-- Known, not #6: `tsc --noEmit` has 3 pre-existing errors in `shared/` (`TestRunSummary.ts`, `TestProgressMonitor.ts`); target-size on the tree's rule-action toggles and home (16) is pre-existing (UI backlog).
+- Known, not #6: `tsc --noEmit` has 3 pre-existing errors in `shared/` (`TestRunSummary.ts`, `TestProgressMonitor.ts`). Target size was fixed in the backlog pass.
 
 ---
 
-## UI/UX backlog (fold into the iteration that touches the area)
+## ✅ UI/UX backlog (done 2026-12-09, on main)
 
-- **Target size:** the rule tree's expand/collapse action toggles and 16 controls on `/` fail axe `target-size` (24×24) in both themes.
-- **Navigation:** convert the remaining non-anchor navigation to real links (all in live MUI pages):
-  - `UnifiedRulePage` (5 `navigate()` card and button actions)
-  - `ExampleCard` (a clickable `<span>` "Open in Rule Lab")
-  - `ProjectSelector` (clickable cards)
-  - `TestHistory` (clickable `TableRow`s and cards)
-  - `AtomicTestLibrary` (buttons)
-  - `ResultsAppBar` and `ProgressAppBar` (MUI `<Link onClick>` renders an **`<a>` with no href**)
-  - `StickyRunHeader`, `ProjectBreadcrumbItem` (MenuItem), `SummaryTab` and `SdkAuditTab` (Chips)
-- **Detail panel:**
-  - Escape closes it, and focus moves into the panel on open and back on close.
-  - The mobile sheet becomes a real dialog (role, focus trap, Escape).
-  - Persist panel sizes (`autoSaveId`).
-- **Filters:** replace `NativeSelect` with shadcn `Select`, and fold the compact-layout filters into a "Filters" popover.
-- Hide or collapse the sidebar rule tree on `/` when the full table is showing.
+Decisions (2026-12-09): **keep the native `<select>` filters** (native mobile pickers and keyboard; the Radix `Select` swap is dropped), and **fold the compact-layout filters into a "Filters (n)" popover**.
+
+- [x] **Navigation:** every listed place now renders a real `<Link to>` / `<a href>` (done during #6; `routeClick()` keeps client-side handling on plain clicks). The only `navigate()` left in app pages is programmatic (after login/submit) or history-back.
+- [x] **Detail panel:** the desktop panel is a labelled `region`. Opening it moves focus in, and Escape (inside the panel) or the close button closes it and returns focus to "Show description". A deep link doesn't move focus.
+- [x] **Mobile sheet** is a Radix `Dialog` ("Rule description"): modal, focus trap, Escape and overlay tap close it (writes `detail=closed`), focus returns to the toggle.
+- [x] Panel sizes persist (`autoSaveId="raiden-engine-library-panels"`).
+- [x] **Filters:** compact layout shows the search plus a "Filters (n)" popover with the five filters and "Clear filters"; `/` keeps the inline row.
+- [x] No rule tree on `/` (`AppSidebar` hides it when the route is home).
+- [x] **"Rule not found"** (`src/components/routes/RuleNotFound.jsx`) replaces the silent redirect for unknown engine rules and the blank page for unknown legacy rules; other unknown paths say "Page not found". Both offer "Back to the rules library" and "Search for <id>".
+- [x] **Target size:** tree rule-action toggles 16 → 24px; the table's Success/Failure links are 24px rows.
 - ~~Merge the duplicate "MCP Debug" and "Rule Lab" actions.~~ Done in #3.
-- Show a "Rule not found" message instead of a silent redirect for unknown rules.
+
+Verification: build exit 0 (306 pages, 4 known skips); Jest **221**; `flows01.js` 16/16 (mobile check now targets the dialog); `flows03.js` 16/16; new `scripts/verify/flows-backlog.js` **20/20**; `themecheck.js` **no serious/critical axe violations on any of the 13 pages in either theme** (target-size now fixed too).
 
 ## Verification method (every iteration)
 
