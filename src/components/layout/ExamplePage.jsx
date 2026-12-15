@@ -36,7 +36,9 @@ function LegacyExamplePage({ variant, itemContent, itemDescription, helpText, be
 }
 
 function EngineExamplePage({ variant, ruleId, title, description, helpText, bestPractices, fixSteps, htmlExamples }) {
-  const extended = useExtendedExamples(ruleId, variant);
+  // Fixture files' ruleId can be "N/A" or the engine id (e.g. had-meta-viewport); the manifest is keyed by route folder.
+  const routeRuleId = useRouteRuleId();
+  const extended = useExtendedExamples(routeRuleId || ruleId, variant);
   const allExamples = useMemo(
     () => (extended.length ? [...htmlExamples, ...extended] : htmlExamples),
     [htmlExamples, extended]
