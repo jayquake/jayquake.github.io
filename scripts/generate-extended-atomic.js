@@ -23,11 +23,13 @@ function title(name) {
   return name.replace(/-/g, " ").replace(/^./, (c) => c.toUpperCase());
 }
 
-function header({ testedClass, failedNodes, skip, knownIssue, why }) {
+function header({ testedClass, failedNodes, passedNodes, skip, knownIssue, why }) {
   const lines = [`    "testedClass": "${testedClass}",`];
   if (skip) lines.push(`    "skip": true,`);
   if (knownIssue) lines.push(`    "knownIssue": ${JSON.stringify(knownIssue)},`);
-  lines.push(`    "expect": {`, `        "failedNodes": ${JSON.stringify(failedNodes)}`, `    }`);
+  const expectLines = [`        "failedNodes": ${JSON.stringify(failedNodes)}`];
+  if (passedNodes) expectLines.push(`        "passedNodes": ${JSON.stringify(passedNodes)}`);
+  lines.push(`    "expect": {`, expectLines.join(",\n"), `    }`);
   const note = why ? `\n<!-- ${why.replace(/--/g, "-")}${skip ? ` SKIPPED: ${skip}` : ""} -->` : "";
   return `<!--testconfig\n${lines.join("\n")}\n-->${note}\n`;
 }
@@ -47,13 +49,15 @@ function writeRule(rule, spec, manifest) {
     for (const c of spec[kind] || []) {
       if (names.has(c.name)) throw new Error(`${rule}/${kind}: duplicate case name ${c.name}`);
       names.add(c.name);
-      if (kind === "fail" && !(c.failedNodes || []).length) {
-        throw new Error(`${rule}/fail/${c.name}: failedNodes must list the expected nodes`);
+      // Rules that fail by absence (e.g. no <title>) report nothing; those cases pin passedNodes: [].
+      if (kind === "fail" && !(c.failedNodes || []).length && !Array.isArray(c.passedNodes)) {
+        throw new Error(`${rule}/fail/${c.name}: list failedNodes, or passedNodes: [] for absence failures`);
       }
       const html =
         header({
           testedClass: spec.testedClass,
-          failedNodes: kind === "fail" ? c.failedNodes : [],
+          failedNodes: kind === "fail" ? c.failedNodes || [] : [],
+          passedNodes: c.passedNodes,
           skip: c.skip || spec.skip,
           knownIssue: c.knownIssue,
           why: c.why,

@@ -143,6 +143,98 @@
       }
     ]
   },
+  "html-lang": {
+    "fail": [
+      {
+        "name": "store-page-no-lang",
+        "title": "Store page no lang",
+        "fixture": "html-lang/extended/fail/store-page-no-lang.html"
+      },
+      {
+        "name": "lang-empty-string",
+        "title": "Lang empty string",
+        "fixture": "html-lang/extended/fail/lang-empty-string.html"
+      },
+      {
+        "name": "lang-only-whitespace",
+        "title": "Lang only whitespace",
+        "fixture": "html-lang/extended/fail/lang-only-whitespace.html"
+      },
+      {
+        "name": "lang-on-wrapper-not-html",
+        "title": "Lang on wrapper not html",
+        "fixture": "html-lang/extended/fail/lang-on-wrapper-not-html.html"
+      },
+      {
+        "name": "xml-lang-only",
+        "title": "Xml lang only",
+        "fixture": "html-lang/extended/fail/xml-lang-only.html"
+      }
+    ],
+    "pass": [
+      {
+        "name": "lang-en",
+        "title": "Lang en",
+        "fixture": "html-lang/extended/pass/lang-en.html"
+      },
+      {
+        "name": "lang-region-subtag",
+        "title": "Lang region subtag",
+        "fixture": "html-lang/extended/pass/lang-region-subtag.html"
+      },
+      {
+        "name": "lang-with-dir-rtl",
+        "title": "Lang with dir rtl",
+        "fixture": "html-lang/extended/pass/lang-with-dir-rtl.html"
+      }
+    ]
+  },
+  "html-lang-valid": {
+    "fail": [
+      {
+        "name": "lang-full-word-english",
+        "title": "Lang full word english",
+        "fixture": "html-lang-valid/extended/fail/lang-full-word-english.html"
+      },
+      {
+        "name": "lang-underscore-locale",
+        "title": "Lang underscore locale",
+        "fixture": "html-lang-valid/extended/fail/lang-underscore-locale.html"
+      },
+      {
+        "name": "lang-trailing-hyphen",
+        "title": "Lang trailing hyphen",
+        "fixture": "html-lang-valid/extended/fail/lang-trailing-hyphen.html"
+      },
+      {
+        "name": "lang-unknown-two-letter-code",
+        "title": "Lang unknown two letter code",
+        "fixture": "html-lang-valid/extended/fail/lang-unknown-two-letter-code.html"
+      },
+      {
+        "name": "lang-country-code-as-language",
+        "title": "Lang country code as language",
+        "fixture": "html-lang-valid/extended/fail/lang-country-code-as-language.html"
+      }
+    ],
+    "pass": [
+      {
+        "name": "lang-uppercase-region",
+        "title": "Lang uppercase region",
+        "fixture": "html-lang-valid/extended/pass/lang-uppercase-region.html"
+      },
+      {
+        "name": "lang-script-and-region",
+        "title": "Lang script and region",
+        "fixture": "html-lang-valid/extended/pass/lang-script-and-region.html"
+      },
+      {
+        "name": "lang-padded-with-spaces",
+        "title": "Lang padded with spaces",
+        "fixture": "html-lang-valid/extended/pass/lang-padded-with-spaces.html"
+      }
+    ]
+  },
   "icon-discernible": {
     "fail": [
       {
@@ -336,6 +428,237 @@
         "name": "area-named-with-aria-label",
         "title": "Area named with aria label",
         "fixture": "map-area-discernible/extended/pass/area-named-with-aria-label.html"
+      }
+    ]
+  },
+  "page-meta-description": {
+    "fail": [
+      {
+        "name": "no-description-meta",
+        "title": "No description meta",
+        "fixture": "page-meta-description/extended/fail/no-description-meta.html"
+      },
+      {
+        "name": "only-open-graph-description",
+        "title": "Only open graph description",
+        "fixture": "page-meta-description/extended/fail/only-open-graph-description.html"
+      },
+      {
+        "name": "description-typo-in-name",
+        "title": "Description typo in name",
+        "fixture": "page-meta-description/extended/fail/description-typo-in-name.html"
+      },
+      {
+        "name": "description-empty-content",
+        "title": "Description empty content",
+        "fixture": "page-meta-description/extended/fail/description-empty-content.html"
+      }
+    ],
+    "pass": [
+      {
+        "name": "standard-description",
+        "title": "Standard description",
+        "fixture": "page-meta-description/extended/pass/standard-description.html"
+      },
+      {
+        "name": "description-with-open-graph",
+        "title": "Description with open graph",
+        "fixture": "page-meta-description/extended/pass/description-with-open-graph.html"
+      }
+    ]
+  },
+  "page-meta-viewport": {
+    "fail": [
+      {
+        "name": "no-viewport-meta",
+        "title": "No viewport meta",
+        "fixture": "page-meta-viewport/extended/fail/no-viewport-meta.html"
+      },
+      {
+        "name": "viewport-meta-in-body",
+        "title": "Viewport meta in body",
+        "fixture": "page-meta-viewport/extended/fail/viewport-meta-in-body.html"
+      },
+      {
+        "name": "viewport-property-attribute",
+        "title": "Viewport property attribute",
+        "fixture": "page-meta-viewport/extended/fail/viewport-property-attribute.html"
+      }
+    ],
+    "pass": [
+      {
+        "name": "standard-viewport",
+        "title": "Standard viewport",
+        "fixture": "page-meta-viewport/extended/pass/standard-viewport.html"
+      },
+      {
+        "name": "viewport-with-viewport-fit",
+        "title": "Viewport with viewport fit",
+        "fixture": "page-meta-viewport/extended/pass/viewport-with-viewport-fit.html"
+      }
+    ]
+  },
+  "page-meta-viewport-valid": {
+    "fail": [
+      {
+        "name": "app-shell-user-scalable-no",
+        "title": "App shell user scalable no",
+        "fixture": "page-meta-viewport-valid/extended/fail/app-shell-user-scalable-no.html"
+      },
+      {
+        "name": "maximum-scale-one",
+        "title": "Maximum scale one",
+        "fixture": "page-meta-viewport-valid/extended/fail/maximum-scale-one.html"
+      },
+      {
+        "name": "maximum-scale-one-and-a-half",
+        "title": "Maximum scale one and a half",
+        "fixture": "page-meta-viewport-valid/extended/fail/maximum-scale-one-and-a-half.html"
+      },
+      {
+        "name": "spaced-user-scalable-no",
+        "title": "Spaced user scalable no",
+        "fixture": "page-meta-viewport-valid/extended/fail/spaced-user-scalable-no.html"
+      },
+      {
+        "name": "user-scalable-zero",
+        "title": "User scalable zero",
+        "fixture": "page-meta-viewport-valid/extended/fail/user-scalable-zero.html"
+      }
+    ],
+    "pass": [
+      {
+        "name": "standard-viewport",
+        "title": "Standard viewport",
+        "fixture": "page-meta-viewport-valid/extended/pass/standard-viewport.html"
+      },
+      {
+        "name": "maximum-scale-five",
+        "title": "Maximum scale five",
+        "fixture": "page-meta-viewport-valid/extended/pass/maximum-scale-five.html"
+      },
+      {
+        "name": "user-scalable-yes",
+        "title": "User scalable yes",
+        "fixture": "page-meta-viewport-valid/extended/pass/user-scalable-yes.html"
+      },
+      {
+        "name": "no-viewport-meta",
+        "title": "No viewport meta",
+        "fixture": "page-meta-viewport-valid/extended/pass/no-viewport-meta.html"
+      }
+    ]
+  },
+  "page-no-meta-http-equiv-refresh": {
+    "fail": [
+      {
+        "name": "news-page-auto-reload-5-minutes",
+        "title": "News page auto reload 5 minutes",
+        "fixture": "page-no-meta-http-equiv-refresh/extended/fail/news-page-auto-reload-5-minutes.html"
+      },
+      {
+        "name": "moved-page-redirect-after-10-seconds",
+        "title": "Moved page redirect after 10 seconds",
+        "fixture": "page-no-meta-http-equiv-refresh/extended/fail/moved-page-redirect-after-10-seconds.html"
+      },
+      {
+        "name": "capitalized-refresh-session-timeout",
+        "title": "Capitalized refresh session timeout",
+        "fixture": "page-no-meta-http-equiv-refresh/extended/fail/capitalized-refresh-session-timeout.html"
+      },
+      {
+        "name": "refresh-missing-content",
+        "title": "Refresh missing content",
+        "fixture": "page-no-meta-http-equiv-refresh/extended/fail/refresh-missing-content.html"
+      },
+      {
+        "name": "two-refresh-metas",
+        "title": "Two refresh metas",
+        "fixture": "page-no-meta-http-equiv-refresh/extended/fail/two-refresh-metas.html"
+      }
+    ],
+    "pass": [
+      {
+        "name": "no-refresh-meta",
+        "title": "No refresh meta",
+        "fixture": "page-no-meta-http-equiv-refresh/extended/pass/no-refresh-meta.html"
+      },
+      {
+        "name": "redirect-after-over-20-hours",
+        "title": "Redirect after over 20 hours",
+        "fixture": "page-no-meta-http-equiv-refresh/extended/pass/redirect-after-over-20-hours.html"
+      }
+    ]
+  },
+  "page-title": {
+    "fail": [
+      {
+        "name": "no-title-element",
+        "title": "No title element",
+        "fixture": "page-title/extended/fail/no-title-element.html"
+      },
+      {
+        "name": "title-inside-body",
+        "title": "Title inside body",
+        "fixture": "page-title/extended/fail/title-inside-body.html"
+      },
+      {
+        "name": "only-svg-title",
+        "title": "Only svg title",
+        "fixture": "page-title/extended/fail/only-svg-title.html"
+      }
+    ],
+    "pass": [
+      {
+        "name": "descriptive-title",
+        "title": "Descriptive title",
+        "fixture": "page-title/extended/pass/descriptive-title.html"
+      },
+      {
+        "name": "title-after-other-meta",
+        "title": "Title after other meta",
+        "fixture": "page-title/extended/pass/title-after-other-meta.html"
+      }
+    ]
+  },
+  "page-title-valid": {
+    "fail": [
+      {
+        "name": "title-home",
+        "title": "Title home",
+        "fixture": "page-title-valid/extended/fail/title-home.html"
+      },
+      {
+        "name": "title-error-code-only",
+        "title": "Title error code only",
+        "fixture": "page-title-valid/extended/fail/title-error-code-only.html"
+      },
+      {
+        "name": "title-padded-single-word",
+        "title": "Title padded single word",
+        "fixture": "page-title-valid/extended/fail/title-padded-single-word.html"
+      },
+      {
+        "name": "title-word-with-number",
+        "title": "Title word with number",
+        "fixture": "page-title-valid/extended/fail/title-word-with-number.html"
+      }
+    ],
+    "pass": [
+      {
+        "name": "page-and-site-name",
+        "title": "Page and site name",
+        "fixture": "page-title-valid/extended/pass/page-and-site-name.html"
+      },
+      {
+        "name": "title-with-numbers-and-words",
+        "title": "Title with numbers and words",
+        "fixture": "page-title-valid/extended/pass/title-with-numbers-and-words.html"
+      },
+      {
+        "name": "no-title-element",
+        "title": "No title element",
+        "fixture": "page-title-valid/extended/pass/no-title-element.html"
       }
     ]
   },

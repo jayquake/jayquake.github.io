@@ -1,0 +1,20 @@
+<!--testconfig
+    "testedClass": "Rules.PageNoMetaHttpEquivRefresh",
+    "expect": {
+        "failedNodes": ["meta[http-equiv]"]
+    }
+-->
+<!-- "This page has moved" notice redirecting after 10 seconds. -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="View and track your Northwind Outfitters orders." />
+    <title>Order history – Northwind Outfitters</title>
+    <meta http-equiv="refresh" content="10; url=https://example.com/orders" />
+  </head>
+  <body>
+<main><h1>This page has moved</h1><p>You will be redirected to <a href="https://example.com/orders">the new orders page</a> in 10 seconds.</p></main>
+  </body>
+</html>

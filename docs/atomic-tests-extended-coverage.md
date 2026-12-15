@@ -9,7 +9,8 @@ Hand-written cases live in `test/atomic-extended/cases/<category>.js` and are wr
 | Category | Rules | Fixtures | Passed | Known engine issues |
 | --- | ---: | ---: | ---: | ---: |
 | images-media | 12 | 68 | 65 | 3 |
-| other 7 categories | 155 | 0 | - | - |
+| metadata | 8 | 55 | 53 | 2 |
+| other 6 categories | 147 | 0 | - | - |
 
 Run against `core-engine-auditor` built with `@acsbe/core-engine-classifier@2.79.1` (strict webpack build, no type errors).
 
@@ -26,6 +27,14 @@ Each finding is a fixture marked `knownIssue`. It runs as an expected failure, s
 3. **`svg-discernible`: child `<title>` not accepted as the SVG's name.**
    `<svg><title>Sale</title>...</svg>` fails, with or without `role="img"`. Only `aria-label` / `aria-labelledby` are accepted. No core atomic test covers `<title>`.
    Fixture: `svg-discernible/pass/named-svg-title-child.html`
+4. **`page-meta-description`: empty description accepted.**
+   `<meta name="description" content="">` is counted as a description; the rule never reads `content`.
+   Fixture: `page-meta-description/fail/description-empty-content.html`
+5. **`page-meta-viewport-valid`: `user-scalable=0` not treated as disabling zoom.**
+   Only the literal `no` is rejected; browsers treat `0` the same way.
+   Fixture: `page-meta-viewport-valid/fail/user-scalable-zero.html`
+
+Metadata fail cases for rules that fail by absence (no `<title>`, viewport or description) report no nodes, so they pin `"passedNodes": []` in the testconfig.
 
 ## Core baseline (for context)
 
