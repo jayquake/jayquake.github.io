@@ -88,7 +88,7 @@ function SidebarProvider({
   return (
     <SidebarContext.Provider value={value}>
       <div
-        className="group/sidebar-wrapper flex h-screen w-full overflow-hidden has-[[data-variant=inset]]:bg-shell-main"
+        className="group/sidebar-wrapper flex min-h-screen w-full has-[[data-variant=inset]]:bg-shell-main"
         style={
           {
             "--sidebar-width": SIDEBAR_WIDTH,
@@ -140,7 +140,7 @@ function Sidebar({
       data-state={open ? "expanded" : "collapsed"}
       data-collapsible={open ? "" : "icon"}
       className={cn(
-        "hidden h-full shrink-0 flex-col overflow-hidden border-r border-border bg-shell-sidebar transition-[width] duration-200 ease-linear md:flex",
+        "sticky top-0 hidden h-screen shrink-0 flex-col overflow-hidden border-r border-border bg-shell-sidebar transition-[width] duration-200 ease-linear md:flex",
         open ? "w-[var(--sidebar-width)]" : "w-[var(--sidebar-width-icon)]",
         className
       )}
@@ -155,7 +155,7 @@ function SidebarInset({ className, ...props }: React.ComponentProps<"main">) {
   return (
     <main
       data-sidebar="inset"
-      className={cn("relative flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-shell-main", className)}
+      className={cn("relative flex min-w-0 flex-1 flex-col bg-shell-main", className)}
       {...props}
     />
   );

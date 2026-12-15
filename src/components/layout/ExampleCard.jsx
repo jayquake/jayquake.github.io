@@ -5,7 +5,7 @@ import { Link as RouterLink } from "react-router-dom";
 import { analyzeExample } from "../../utils/exampleAuditor";
 import { getFalsePositive, setFalsePositive } from "../../lib/exampleAudit/falsePositives";
 import AuditResultsPanel, { issueKey } from "./AuditResultsPanel";
-import { scopeExampleHtml } from "../../utils/scopeExampleHtml";
+import { scopeExampleHtml, stripDocumentTags } from "../../utils/scopeExampleHtml";
 import { cn } from "../../lib/utils";
 import { Alert } from "../ui/alert";
 import { Chip } from "../ui/chip";
@@ -75,7 +75,7 @@ export default function ExampleCard({
   const cfg = VARIANT_CONFIG[variant];
   const StatusIcon = cfg.icon;
   const BadgeIcon = cfg.badgeIcon;
-  const scopedHtml = html ? scopeExampleHtml(html, index) : html;
+  const scopedHtml = html ? scopeExampleHtml(stripDocumentTags(html), index) : html;
 
   const [showCode, setShowCode] = useState(false);
   const [copied, setCopied] = useState(false);

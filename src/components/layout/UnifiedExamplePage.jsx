@@ -39,7 +39,7 @@ const PALETTE = {
 
 /** Tailwind equivalent of PAGE_SHELL (theme/layout). */
 const PAGE_SHELL_CLASS =
-  "box-border flex h-full min-h-0 w-full max-w-full flex-col items-stretch gap-3 overflow-y-auto overflow-x-hidden px-4 py-4 text-left sm:px-5 sm:py-5 md:px-6";
+  "box-border flex w-full max-w-full flex-col items-stretch gap-3 overflow-x-hidden px-4 py-4 text-left sm:px-5 sm:py-5 md:px-6";
 
 /** Tailwind equivalent of HUD_PANEL (theme/layout). */
 const HUD_PANEL_CLASS = "w-full rounded border border-solid border-border bg-shell-panel";

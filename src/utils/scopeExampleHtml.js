@@ -1,4 +1,18 @@
 /**
+ * Remove document-level tags (meta, title, base) before a fixture is injected into the page body.
+ * Browsers still honor a body meta viewport, and audits see these as the host page's own tags.
+ *
+ * @param {string} html - Raw fixture HTML
+ * @returns {string}
+ */
+export function stripDocumentTags(html) {
+  if (!html || typeof html !== "string") return html;
+  return html
+    .replace(/<title\b[^>]*>[\s\S]*?<\/title\s*>/gi, "")
+    .replace(/<(?:meta|base)\b[^>]*>/gi, "");
+}
+
+/**
  * Prefix fixture element ids and cross-references so multiple ExampleCards
  * on one page do not collide (document.getElementById is document-wide).
  *

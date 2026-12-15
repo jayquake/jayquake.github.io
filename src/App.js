@@ -89,7 +89,7 @@ function getPageInfo(pathname) {
 
 function AppChrome({ pageInfo }) {
   return (
-    <header className="flex h-12 shrink-0 items-center gap-3 border-b border-border bg-shell-elevated px-3 sm:px-4">
+    <header className="sticky top-0 z-30 flex h-12 shrink-0 items-center gap-3 border-b border-border bg-shell-elevated px-3 sm:px-4">
       <SidebarTrigger />
       <div className="min-w-0 flex-1">
         <p className="font-mono text-[0.7rem] uppercase tracking-[0.1em] text-foreground-muted">{pageInfo.breadcrumb}</p>
@@ -127,7 +127,7 @@ function AppShell() {
       </Sidebar>
       <SidebarInset>
         <AppChrome pageInfo={pageInfo} />
-        <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
+        <div className="flex flex-1 flex-col">
           <AppRoutes />
         </div>
       </SidebarInset>
