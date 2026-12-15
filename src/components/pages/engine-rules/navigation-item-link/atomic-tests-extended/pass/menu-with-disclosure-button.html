@@ -1,0 +1,18 @@
+<!--testconfig
+    "testedClass": "Rules.NavigationItemLink",
+    "expect": {
+        "failedNodes": []
+    }
+-->
+<!-- "Account" item is a <button> opening a submenu; others are links. -->
+<style>
+  body { font-family: sans-serif; }
+  .menu { display: flex; gap: 20px; list-style: none; padding: 0; }
+  .menu li { cursor: pointer; color: #1a4fa0; }
+</style>
+<nav aria-label="Main">
+  <ul class="menu">
+    <li><a href="/shop">Shop</a></li>
+    <li><button type="button" aria-expanded="false">Account</button></li>
+  </ul>
+</nav>

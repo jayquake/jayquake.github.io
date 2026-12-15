@@ -1,0 +1,15 @@
+<!-- Trail in a <div role="navigation">. -->
+<style>
+  body { font-family: sans-serif; }
+  .crumbs { display: flex; flex-wrap: wrap; list-style: none; padding: 8px 0; margin: 0; }
+  .crumbs li:not(:last-child)::after { content: "/"; margin: 0 8px; color: #888; }
+</style>
+<div role="navigation" aria-label="Breadcrumb">
+  <ol id="vt" class="crumbs">
+    <li><a href="/">Home</a></li>
+    <li><a href="/men">Men</a></li>
+    <li><a href="/men/shirts">Shirts</a></li>
+    <li aria-current="page">Relaxed Linen Shirt</li>
+  </ol>
+</div>
+<main><h1>Relaxed Linen Shirt</h1><p>$64.00</p></main>

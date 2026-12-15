@@ -1,0 +1,19 @@
+<!--testconfig
+    "testedClass": "Rules.NavigationItemLink",
+    "expect": {
+        "failedNodes": [".vt",".vt",".vt"]
+    }
+-->
+<!-- Main menu items are <li onclick> with text; no link or button semantics. -->
+<style>
+  body { font-family: sans-serif; }
+  .menu { display: flex; gap: 20px; list-style: none; padding: 0; }
+  .menu li { cursor: pointer; color: #1a4fa0; }
+</style>
+<nav aria-label="Main">
+  <ul class="menu">
+    <li class="vt" onclick="location.href='/shop'">Shop</li>
+    <li class="vt" onclick="location.href='/stores'">Stores</li>
+    <li class="vt" onclick="location.href='/help'">Help</li>
+  </ul>
+</nav>

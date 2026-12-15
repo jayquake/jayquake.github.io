@@ -1,0 +1,19 @@
+<!--testconfig
+    "testedClass": "Rules.NavigationItemLink",
+    "expect": {
+        "failedNodes": ["#vt"]
+    }
+-->
+<!-- Menu mostly uses <a>, but "Sale" is a clickable <span>. -->
+<style>
+  body { font-family: sans-serif; }
+  .menu { display: flex; gap: 20px; list-style: none; padding: 0; }
+  .menu li { cursor: pointer; color: #1a4fa0; }
+</style>
+<nav aria-label="Main">
+  <ul class="menu">
+    <li><a href="/shop">Shop</a></li>
+    <li id="vt"><span onclick="location.href='/sale'" style="cursor:pointer;color:#c00">Sale</span></li>
+    <li><a href="/help">Help</a></li>
+  </ul>
+</nav>

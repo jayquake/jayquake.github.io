@@ -1,0 +1,11 @@
+<!--testconfig
+    "testedClass": "Rules.ListItemMisuse",
+    "expect": {
+        "failedNodes": [".vt",".vt"]
+    }
+-->
+<!-- Card grid uses role="listitem" on cards, but the grid has no role="list". -->
+<div class="grid" style="display:flex;gap:16px;font-family:sans-serif">
+  <div role="listitem" class="vt"><h3>Linen shirt</h3><p>$64.00</p></div>
+  <div role="listitem" class="vt"><h3>Canvas tote</h3><p>$22.00</p></div>
+</div>

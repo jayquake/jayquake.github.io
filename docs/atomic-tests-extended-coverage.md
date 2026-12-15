@@ -13,9 +13,10 @@ Hand-written cases live in `test/atomic-extended/cases/<category>.js` and are wr
 | tables | 6 | 22 | 22 | 0 |
 | tabs | 6 | 13 | 13 | 0 |
 | dialogs | 4 | 17 | 17 | 0 |
-| remaining (Text, Interactive, General, Landmarks, Forms, Carousels, Lists, Breadcrumbs, popup-focus) | 131 | 0 | - | - |
+| lists + breadcrumbs | 5 | 21 | 21 | 0 |
+| remaining (Text, Interactive, General, Landmarks, Forms, Carousels, popup-focus) | 126 | 0 | - | - |
 
-Every pass case in tables, tabs and dialogs produces at least one passed node (not merely "nothing evaluated"), except `dialog-modal-discernible/pass/closed-dialog-unlabelled`, which deliberately checks that a hidden dialog is skipped.
+Every pass case in tables, tabs, dialogs, lists and breadcrumbs produces at least one passed node (not merely "nothing evaluated"), except `dialog-modal-discernible/pass/closed-dialog-unlabelled`, which deliberately checks that a hidden dialog is skipped.
 
 Run against `core-engine-auditor` built with `@acsbe/core-engine-classifier@2.79.1` (strict webpack build, no type errors).
 

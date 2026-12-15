@@ -107,6 +107,58 @@
       }
     ]
   },
+  "breadcrumbs-mismatch": {
+    "fail": [
+      {
+        "name": "nav-without-label",
+        "title": "Nav without label",
+        "fixture": "breadcrumbs-mismatch/extended/fail/nav-without-label.html"
+      },
+      {
+        "name": "nav-labelled-secondary",
+        "title": "Nav labelled secondary",
+        "fixture": "breadcrumbs-mismatch/extended/fail/nav-labelled-secondary.html"
+      }
+    ],
+    "pass": [
+      {
+        "name": "nav-labelled-breadcrumb",
+        "title": "Nav labelled breadcrumb",
+        "fixture": "breadcrumbs-mismatch/extended/pass/nav-labelled-breadcrumb.html"
+      },
+      {
+        "name": "nav-labelledby-hidden-heading",
+        "title": "Nav labelledby hidden heading",
+        "fixture": "breadcrumbs-mismatch/extended/pass/nav-labelledby-hidden-heading.html"
+      }
+    ]
+  },
+  "breadcrumbs-nav": {
+    "fail": [
+      {
+        "name": "trail-in-plain-div",
+        "title": "Trail in plain div",
+        "fixture": "breadcrumbs-nav/extended/fail/trail-in-plain-div.html"
+      },
+      {
+        "name": "trail-labelled-but-not-nav",
+        "title": "Trail labelled but not nav",
+        "fixture": "breadcrumbs-nav/extended/fail/trail-labelled-but-not-nav.html"
+      }
+    ],
+    "pass": [
+      {
+        "name": "trail-in-nav",
+        "title": "Trail in nav",
+        "fixture": "breadcrumbs-nav/extended/pass/trail-in-nav.html"
+      },
+      {
+        "name": "trail-in-role-navigation",
+        "title": "Trail in role navigation",
+        "fixture": "breadcrumbs-nav/extended/pass/trail-in-role-navigation.html"
+      }
+    ]
+  },
   "dialog-modal-discernible": {
     "fail": [
       {
@@ -509,6 +561,63 @@
       }
     ]
   },
+  "list-item-misuse": {
+    "fail": [
+      {
+        "name": "feature-bullets-li-in-div",
+        "title": "Feature bullets li in div",
+        "fixture": "list-item-misuse/extended/fail/feature-bullets-li-in-div.html"
+      },
+      {
+        "name": "role-listitem-without-list",
+        "title": "Role listitem without list",
+        "fixture": "list-item-misuse/extended/fail/role-listitem-without-list.html"
+      },
+      {
+        "name": "li-wrapped-in-extra-div-inside-ul",
+        "title": "Li wrapped in extra div inside ul",
+        "fixture": "list-item-misuse/extended/fail/li-wrapped-in-extra-div-inside-ul.html"
+      }
+    ],
+    "pass": [
+      {
+        "name": "feature-bullets-in-ul",
+        "title": "Feature bullets in ul",
+        "fixture": "list-item-misuse/extended/pass/feature-bullets-in-ul.html"
+      },
+      {
+        "name": "card-grid-role-list",
+        "title": "Card grid role list",
+        "fixture": "list-item-misuse/extended/pass/card-grid-role-list.html"
+      }
+    ]
+  },
+  "list-not-empty": {
+    "fail": [
+      {
+        "name": "empty-search-suggestions-ul",
+        "title": "Empty search suggestions ul",
+        "fixture": "list-not-empty/extended/fail/empty-search-suggestions-ul.html"
+      },
+      {
+        "name": "role-list-with-only-divs",
+        "title": "Role list with only divs",
+        "fixture": "list-not-empty/extended/fail/role-list-with-only-divs.html"
+      }
+    ],
+    "pass": [
+      {
+        "name": "suggestions-with-items",
+        "title": "Suggestions with items",
+        "fixture": "list-not-empty/extended/pass/suggestions-with-items.html"
+      },
+      {
+        "name": "empty-list-aria-hidden",
+        "title": "Empty list aria hidden",
+        "fixture": "list-not-empty/extended/pass/empty-list-aria-hidden.html"
+      }
+    ]
+  },
   "map-area-discernible": {
     "fail": [
       {
@@ -537,6 +646,32 @@
         "name": "area-named-with-aria-label",
         "title": "Area named with aria label",
         "fixture": "map-area-discernible/extended/pass/area-named-with-aria-label.html"
+      }
+    ]
+  },
+  "navigation-item-link": {
+    "fail": [
+      {
+        "name": "header-menu-onclick-li",
+        "title": "Header menu onclick li",
+        "fixture": "navigation-item-link/extended/fail/header-menu-onclick-li.html"
+      },
+      {
+        "name": "one-span-item-among-links",
+        "title": "One span item among links",
+        "fixture": "navigation-item-link/extended/fail/one-span-item-among-links.html"
+      }
+    ],
+    "pass": [
+      {
+        "name": "header-menu-anchors",
+        "title": "Header menu anchors",
+        "fixture": "navigation-item-link/extended/pass/header-menu-anchors.html"
+      },
+      {
+        "name": "menu-with-disclosure-button",
+        "title": "Menu with disclosure button",
+        "fixture": "navigation-item-link/extended/pass/menu-with-disclosure-button.html"
       }
     ]
   },

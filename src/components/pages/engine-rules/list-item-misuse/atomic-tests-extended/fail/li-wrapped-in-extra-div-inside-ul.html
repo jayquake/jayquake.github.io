@@ -1,0 +1,11 @@
+<!--testconfig
+    "testedClass": "Rules.ListItemMisuse",
+    "expect": {
+        "failedNodes": ["#vt"]
+    }
+-->
+<!-- A framework wrapper <div> sits between <ul> and <li>, breaking the list. -->
+<ul style="font-family:sans-serif">
+  <li>Free returns within 30 days</li>
+  <div class="wrapper"><li id="vt">Carbon-neutral delivery</li></div>
+</ul>
