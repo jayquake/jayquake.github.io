@@ -1,0 +1,16 @@
+<!--testconfig
+    "testedClass": "Rules.ImageDiscernible",
+    "expect": {
+        "failedNodes": ["#vt"]
+    }
+-->
+<!-- Primary product photo with no alt inside a product card. -->
+<article class="product-card" style="width:260px;font-family:sans-serif">
+  <a class="product-link" href="/products/linen-shirt">
+    <img id="vt" src="/img/linen-shirt.jpg" width="240" height="240" />
+    <span class="product-name">Relaxed Linen Shirt</span>
+  </a>
+  <p class="price">$64.00</p>
+  
+  <button type="button" class="add-to-cart">Add to cart</button>
+</article>

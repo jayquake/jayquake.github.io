@@ -1,0 +1,16 @@
+<!--testconfig
+    "testedClass": "Rules.ImageMismatch",
+    "expect": {
+        "failedNodes": ["#vt"]
+    }
+-->
+<!-- Meaningful product photo overridden with role=presentation. -->
+<article class="product-card" style="width:260px;font-family:sans-serif">
+  <a class="product-link" href="/products/linen-shirt">
+    <img id="vt" role="presentation" src="/img/p.jpg" alt="Linen shirt" width="240" height="240" />
+    <span class="product-name">Relaxed Linen Shirt</span>
+  </a>
+  <p class="price">$64.00</p>
+  
+  <button type="button" class="add-to-cart">Add to cart</button>
+</article>

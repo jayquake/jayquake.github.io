@@ -1,0 +1,8 @@
+<!--testconfig
+    "testedClass": "Rules.ImageDiscernible",
+    "expect": {
+        "failedNodes": ["#vt"]
+    }
+-->
+<!-- Image named via aria-labelledby that references a non-existent id. -->
+<figure><img id="vt" src="/img/map.jpg" aria-labelledby="map-caption-missing" width="300" height="200" /><figcaption>Store map</figcaption></figure>

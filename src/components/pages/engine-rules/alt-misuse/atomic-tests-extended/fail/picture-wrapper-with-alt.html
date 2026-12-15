@@ -1,0 +1,14 @@
+<!--testconfig
+    "testedClass": "Rules.AltMisuse",
+    "expect": {
+        "failedNodes": ["#vt"]
+    }
+-->
+<!-- Common mistake: alt placed on <picture> instead of the inner <img>. -->
+<section class="hero">
+  <picture id="vt" alt="Model wearing the autumn collection">
+    <source srcset="/img/hero.avif" type="image/avif" />
+    <img src="/img/hero.jpg" alt="" width="600" height="300" />
+  </picture>
+  <h1>Autumn collection</h1>
+</section>

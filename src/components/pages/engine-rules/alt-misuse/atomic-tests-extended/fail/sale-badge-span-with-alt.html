@@ -1,0 +1,16 @@
+<!--testconfig
+    "testedClass": "Rules.AltMisuse",
+    "expect": {
+        "failedNodes": ["#vt"]
+    }
+-->
+<!-- Badge text duplicated into an alt on a <span>; screen readers ignore it. -->
+<article class="product-card" style="width:260px;font-family:sans-serif">
+  <a class="product-link" href="/products/linen-shirt">
+    <img src="/img/linen-shirt.jpg" alt="Relaxed linen shirt in sand" width="240" height="240" />
+    <span class="product-name">Relaxed Linen Shirt</span>
+  </a>
+  <p class="price">$64.00</p>
+  <span id="vt" class="badge" alt="On sale, 20 percent off">-20%</span>
+  <button type="button" class="add-to-cart">Add to cart</button>
+</article>

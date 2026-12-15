@@ -1,0 +1,38 @@
+# Extended atomic tests: coverage and findings
+
+Hand-written cases live in `test/atomic-extended/cases/<category>.js` and are written to
+`src/components/pages/engine-rules/<rule>/atomic-tests-extended/{fail,pass}/` by
+`npm run generate:atomic-extended`. Core-synced `atomic-tests/` folders are not touched.
+
+## Status
+
+| Category | Rules | Fixtures | Passed | Known engine issues |
+| --- | ---: | ---: | ---: | ---: |
+| images-media | 12 | 68 | 65 | 3 |
+| other 7 categories | 155 | 0 | - | - |
+
+Run against `core-engine-auditor` built with `@acsbe/core-engine-classifier@2.79.1` (strict webpack build, no type errors).
+
+## Engine findings
+
+Each finding is a fixture marked `knownIssue`. It runs as an expected failure, so the suite flags it if the engine starts handling it correctly.
+
+1. **`image-discernible`: text inside `role="img"` counted as its name.**
+   `<div role="img" aria-label="">★★★★☆</div>` passes. Per ARIA, `role="img"` is named from author attributes only. Reproduces with no `aria-label` at all.
+   Fixture: `image-discernible/fail/role-img-div-empty-aria-label.html`
+2. **`icon-discernible`: icons in data-table cells are exempt even when unnamed.**
+   An `<img>` with no alt as the only content of a `<td>` in a table with headers passes, because the cell counts as a name-from-content parent. The same icon in a layout table fails correctly.
+   Fixture: `icon-discernible/fail/status-icon-img-no-alt.html`
+3. **`svg-discernible`: child `<title>` not accepted as the SVG's name.**
+   `<svg><title>Sale</title>...</svg>` fails, with or without `role="img"`. Only `aria-label` / `aria-labelledby` are accepted. No core atomic test covers `<title>`.
+   Fixture: `svg-discernible/pass/named-svg-title-child.html`
+
+## Core baseline (for context)
+
+Core's own atomic tests, run strictly through the same harness: 1389 passed, 53 skipped, 21 failed.
+
+- `menu-trigger-mismatch` (12): rule export is disabled in `src/rules/index.ts` (WE-3220). Core's runner silently skips these.
+- `no-ui-slider-single-pointer` (3): fail case undetected, pass cases flagged.
+- `carousel-aria-live`, `carousel-discernible`, `icon-discernible`, `main-navigation-discernible` (6): pass fixtures flagged.
+
+Unrelated: `npm run validate:atomic-parity` reports 3 pre-existing content mismatches between audit-rules and core (`checkbox-aria-checked`, `checkbox-misuse`, `tabbable-mismatch`).

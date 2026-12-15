@@ -1,0 +1,12 @@
+<!--testconfig
+    "testedClass": "Rules.IconDiscernible",
+    "knownIssue": "Engine exempts icons inside data-table cells (cell is name-from-content) even when the icon is the cell's only content, so neither is named.",
+    "expect": {
+        "failedNodes": ["#vt"]
+    }
+-->
+<!-- Status icon with no alt is the only content of a data-table cell. -->
+<table class="orders"><caption>Recent orders</caption>
+  <tr><th scope="col">Order</th><th scope="col">Status</th></tr>
+  <tr><td>#1042</td><td><img id="vt" src="/img/icons/check.png" width="16" height="16" /></td></tr>
+</table>

@@ -1,0 +1,414 @@
+{
+  "alt-misuse": {
+    "fail": [
+      {
+        "name": "sale-badge-span-with-alt",
+        "title": "Sale badge span with alt",
+        "fixture": "alt-misuse/extended/fail/sale-badge-span-with-alt.html"
+      },
+      {
+        "name": "picture-wrapper-with-alt",
+        "title": "Picture wrapper with alt",
+        "fixture": "alt-misuse/extended/fail/picture-wrapper-with-alt.html"
+      },
+      {
+        "name": "logo-link-with-alt",
+        "title": "Logo link with alt",
+        "fixture": "alt-misuse/extended/fail/logo-link-with-alt.html"
+      },
+      {
+        "name": "inline-svg-icon-with-alt",
+        "title": "Inline svg icon with alt",
+        "fixture": "alt-misuse/extended/fail/inline-svg-icon-with-alt.html"
+      },
+      {
+        "name": "two-misused-alts-in-gallery",
+        "title": "Two misused alts in gallery",
+        "fixture": "alt-misuse/extended/fail/two-misused-alts-in-gallery.html"
+      }
+    ],
+    "pass": [
+      {
+        "name": "img-input-image-and-area",
+        "title": "Img input image and area",
+        "fixture": "alt-misuse/extended/pass/img-input-image-and-area.html"
+      },
+      {
+        "name": "decorative-empty-alt-and-aria-label-elsewhere",
+        "title": "Decorative empty alt and aria label elsewhere",
+        "fixture": "alt-misuse/extended/pass/decorative-empty-alt-and-aria-label-elsewhere.html"
+      }
+    ]
+  },
+  "background-image-discernible": {
+    "fail": [
+      {
+        "name": "hero-banner-text-only-no-image-description",
+        "title": "Hero banner text only no image description",
+        "fixture": "background-image-discernible/extended/fail/hero-banner-text-only-no-image-description.html"
+      },
+      {
+        "name": "category-tile-inline-style",
+        "title": "Category tile inline style",
+        "fixture": "background-image-discernible/extended/fail/category-tile-inline-style.html"
+      },
+      {
+        "name": "sr-only-description-not-first-child",
+        "title": "Sr only description not first child",
+        "fixture": "background-image-discernible/extended/fail/sr-only-description-not-first-child.html"
+      },
+      {
+        "name": "two-testimonial-avatars",
+        "title": "Two testimonial avatars",
+        "fixture": "background-image-discernible/extended/fail/two-testimonial-avatars.html"
+      }
+    ],
+    "pass": [
+      {
+        "name": "hero-with-sr-only-first-child",
+        "title": "Hero with sr only first child",
+        "fixture": "background-image-discernible/extended/pass/hero-with-sr-only-first-child.html"
+      },
+      {
+        "name": "gradient-and-svg-backgrounds",
+        "title": "Gradient and svg backgrounds",
+        "fixture": "background-image-discernible/extended/pass/gradient-and-svg-backgrounds.html"
+      }
+    ]
+  },
+  "background-image-discernible-image": {
+    "fail": [
+      {
+        "name": "hero-sr-only-paragraph-without-role-img",
+        "title": "Hero sr only paragraph without role img",
+        "fixture": "background-image-discernible-image/extended/fail/hero-sr-only-paragraph-without-role-img.html"
+      },
+      {
+        "name": "tile-sr-only-span-without-role",
+        "title": "Tile sr only span without role",
+        "fixture": "background-image-discernible-image/extended/fail/tile-sr-only-span-without-role.html"
+      },
+      {
+        "name": "two-banners-sr-only-div",
+        "title": "Two banners sr only div",
+        "fixture": "background-image-discernible-image/extended/fail/two-banners-sr-only-div.html"
+      }
+    ],
+    "pass": [
+      {
+        "name": "sr-only-with-role-img-and-label",
+        "title": "Sr only with role img and label",
+        "fixture": "background-image-discernible-image/extended/pass/sr-only-with-role-img-and-label.html"
+      },
+      {
+        "name": "visible-first-child-is-out-of-scope",
+        "title": "Visible first child is out of scope",
+        "fixture": "background-image-discernible-image/extended/pass/visible-first-child-is-out-of-scope.html"
+      }
+    ]
+  },
+  "figure-discernible": {
+    "fail": [
+      {
+        "name": "chart-figure-decorative-img-no-caption",
+        "title": "Chart figure decorative img no caption",
+        "fixture": "figure-discernible/extended/fail/chart-figure-decorative-img-no-caption.html"
+      },
+      {
+        "name": "figure-with-only-whitespace-caption",
+        "title": "Figure with only whitespace caption",
+        "fixture": "figure-discernible/extended/fail/figure-with-only-whitespace-caption.html"
+      },
+      {
+        "name": "figure-caption-hidden-display-none",
+        "title": "Figure caption hidden display none",
+        "fixture": "figure-discernible/extended/fail/figure-caption-hidden-display-none.html"
+      },
+      {
+        "name": "role-figure-code-sample-aria-hidden-content",
+        "title": "Role figure code sample aria hidden content",
+        "fixture": "figure-discernible/extended/fail/role-figure-code-sample-aria-hidden-content.html"
+      }
+    ],
+    "pass": [
+      {
+        "name": "figure-with-figcaption",
+        "title": "Figure with figcaption",
+        "fixture": "figure-discernible/extended/pass/figure-with-figcaption.html"
+      },
+      {
+        "name": "role-figure-aria-label-and-figure-with-alt-img",
+        "title": "Role figure aria label and figure with alt img",
+        "fixture": "figure-discernible/extended/pass/role-figure-aria-label-and-figure-with-alt-img.html"
+      }
+    ]
+  },
+  "icon-discernible": {
+    "fail": [
+      {
+        "name": "standalone-cart-svg-in-header",
+        "title": "Standalone cart svg in header",
+        "fixture": "icon-discernible/extended/fail/standalone-cart-svg-in-header.html"
+      },
+      {
+        "name": "status-icon-img-no-alt",
+        "title": "Status icon img no alt",
+        "fixture": "icon-discernible/extended/fail/status-icon-img-no-alt.html"
+      },
+      {
+        "name": "svg-inside-labelled-region-not-named-from-content",
+        "title": "Svg inside labelled region not named from content",
+        "fixture": "icon-discernible/extended/fail/svg-inside-labelled-region-not-named-from-content.html"
+      }
+    ],
+    "pass": [
+      {
+        "name": "icons-inside-named-button-and-link",
+        "title": "Icons inside named button and link",
+        "fixture": "icon-discernible/extended/pass/icons-inside-named-button-and-link.html"
+      },
+      {
+        "name": "decorative-and-labelled-icons",
+        "title": "Decorative and labelled icons",
+        "fixture": "icon-discernible/extended/pass/decorative-and-labelled-icons.html"
+      }
+    ]
+  },
+  "image-discernible": {
+    "fail": [
+      {
+        "name": "product-photo-missing-alt",
+        "title": "Product photo missing alt",
+        "fixture": "image-discernible/extended/fail/product-photo-missing-alt.html"
+      },
+      {
+        "name": "role-img-div-empty-aria-label",
+        "title": "Role img div empty aria label",
+        "fixture": "image-discernible/extended/fail/role-img-div-empty-aria-label.html"
+      },
+      {
+        "name": "aria-labelledby-points-to-missing-id",
+        "title": "Aria labelledby points to missing id",
+        "fixture": "image-discernible/extended/fail/aria-labelledby-points-to-missing-id.html"
+      },
+      {
+        "name": "three-gallery-thumbnails-no-alt",
+        "title": "Three gallery thumbnails no alt",
+        "fixture": "image-discernible/extended/fail/three-gallery-thumbnails-no-alt.html"
+      }
+    ],
+    "pass": [
+      {
+        "name": "alt-aria-label-and-labelledby",
+        "title": "Alt aria label and labelledby",
+        "fixture": "image-discernible/extended/pass/alt-aria-label-and-labelledby.html"
+      },
+      {
+        "name": "decorative-and-base64-images",
+        "title": "Decorative and base64 images",
+        "fixture": "image-discernible/extended/pass/decorative-and-base64-images.html"
+      }
+    ]
+  },
+  "image-discernible-correctly": {
+    "fail": [
+      {
+        "name": "alt-is-camera-filename-style",
+        "title": "Alt is camera filename style",
+        "fixture": "image-discernible-correctly/extended/fail/alt-is-camera-filename-style.html"
+      },
+      {
+        "name": "alt-is-dimensions",
+        "title": "Alt is dimensions",
+        "fixture": "image-discernible-correctly/extended/fail/alt-is-dimensions.html"
+      },
+      {
+        "name": "alt-is-single-word-image",
+        "title": "Alt is single word image",
+        "fixture": "image-discernible-correctly/extended/fail/alt-is-single-word-image.html"
+      },
+      {
+        "name": "aria-label-symbols-only",
+        "title": "Aria label symbols only",
+        "fixture": "image-discernible-correctly/extended/fail/aria-label-symbols-only.html"
+      }
+    ],
+    "pass": [
+      {
+        "name": "descriptive-alt-in-card-and-hero",
+        "title": "Descriptive alt in card and hero",
+        "fixture": "image-discernible-correctly/extended/pass/descriptive-alt-in-card-and-hero.html"
+      },
+      {
+        "name": "svg-and-data-uri-inapplicable",
+        "title": "Svg and data uri inapplicable",
+        "fixture": "image-discernible-correctly/extended/pass/svg-and-data-uri-inapplicable.html"
+      }
+    ]
+  },
+  "image-mismatch": {
+    "fail": [
+      {
+        "name": "product-img-role-presentation-with-alt",
+        "title": "Product img role presentation with alt",
+        "fixture": "image-mismatch/extended/fail/product-img-role-presentation-with-alt.html"
+      },
+      {
+        "name": "img-role-button-in-carousel",
+        "title": "Img role button in carousel",
+        "fixture": "image-mismatch/extended/fail/img-role-button-in-carousel.html"
+      },
+      {
+        "name": "two-imgs-role-listitem",
+        "title": "Two imgs role listitem",
+        "fixture": "image-mismatch/extended/fail/two-imgs-role-listitem.html"
+      }
+    ],
+    "pass": [
+      {
+        "name": "native-imgs-and-role-img",
+        "title": "Native imgs and role img",
+        "fixture": "image-mismatch/extended/pass/native-imgs-and-role-img.html"
+      },
+      {
+        "name": "picture-with-native-img",
+        "title": "Picture with native img",
+        "fixture": "image-mismatch/extended/pass/picture-with-native-img.html"
+      }
+    ]
+  },
+  "image-misuse": {
+    "fail": [
+      {
+        "name": "chart-canvas-role-img-no-content-description",
+        "title": "Chart canvas role img no content description",
+        "fixture": "image-misuse/extended/fail/chart-canvas-role-img-no-content-description.html"
+      },
+      {
+        "name": "rating-span-role-img-with-visible-text",
+        "title": "Rating span role img with visible text",
+        "fixture": "image-misuse/extended/fail/rating-span-role-img-with-visible-text.html"
+      },
+      {
+        "name": "two-color-swatches-role-img",
+        "title": "Two color swatches role img",
+        "fixture": "image-misuse/extended/fail/two-color-swatches-role-img.html"
+      }
+    ],
+    "pass": [
+      {
+        "name": "native-img-and-picture",
+        "title": "Native img and picture",
+        "fixture": "image-misuse/extended/pass/native-img-and-picture.html"
+      },
+      {
+        "name": "sr-only-role-img-inapplicable",
+        "title": "Sr only role img inapplicable",
+        "fixture": "image-misuse/extended/pass/sr-only-role-img-inapplicable.html"
+      }
+    ]
+  },
+  "map-area-discernible": {
+    "fail": [
+      {
+        "name": "store-map-area-empty-alt",
+        "title": "Store map area empty alt",
+        "fixture": "map-area-discernible/extended/fail/store-map-area-empty-alt.html"
+      },
+      {
+        "name": "country-map-two-areas-missing-alt",
+        "title": "Country map two areas missing alt",
+        "fixture": "map-area-discernible/extended/fail/country-map-two-areas-missing-alt.html"
+      },
+      {
+        "name": "area-whitespace-alt-and-title-only",
+        "title": "Area whitespace alt and title only",
+        "fixture": "map-area-discernible/extended/fail/area-whitespace-alt-and-title-only.html"
+      }
+    ],
+    "pass": [
+      {
+        "name": "all-areas-named",
+        "title": "All areas named",
+        "fixture": "map-area-discernible/extended/pass/all-areas-named.html"
+      },
+      {
+        "name": "area-named-with-aria-label",
+        "title": "Area named with aria label",
+        "fixture": "map-area-discernible/extended/pass/area-named-with-aria-label.html"
+      }
+    ]
+  },
+  "pixel-image-not-discernible": {
+    "fail": [
+      {
+        "name": "analytics-pixel-with-descriptive-alt-in-footer",
+        "title": "Analytics pixel with descriptive alt in footer",
+        "fixture": "pixel-image-not-discernible/extended/fail/analytics-pixel-with-descriptive-alt-in-footer.html"
+      },
+      {
+        "name": "pixel-sized-by-css",
+        "title": "Pixel sized by css",
+        "fixture": "pixel-image-not-discernible/extended/fail/pixel-sized-by-css.html"
+      },
+      {
+        "name": "two-marketing-pixels",
+        "title": "Two marketing pixels",
+        "fixture": "pixel-image-not-discernible/extended/fail/two-marketing-pixels.html"
+      }
+    ],
+    "pass": [
+      {
+        "name": "pixels-hidden-correctly",
+        "title": "Pixels hidden correctly",
+        "fixture": "pixel-image-not-discernible/extended/pass/pixels-hidden-correctly.html"
+      },
+      {
+        "name": "small-but-real-icon",
+        "title": "Small but real icon",
+        "fixture": "pixel-image-not-discernible/extended/pass/small-but-real-icon.html"
+      }
+    ]
+  },
+  "svg-discernible": {
+    "fail": [
+      {
+        "name": "infographic-svg-no-title",
+        "title": "Infographic svg no title",
+        "fixture": "svg-discernible/extended/fail/infographic-svg-no-title.html"
+      },
+      {
+        "name": "svg-empty-title-element",
+        "title": "Svg empty title element",
+        "fixture": "svg-discernible/extended/fail/svg-empty-title-element.html"
+      },
+      {
+        "name": "svg-role-img-without-name",
+        "title": "Svg role img without name",
+        "fixture": "svg-discernible/extended/fail/svg-role-img-without-name.html"
+      },
+      {
+        "name": "two-feature-svgs",
+        "title": "Two feature svgs",
+        "fixture": "svg-discernible/extended/fail/two-feature-svgs.html"
+      }
+    ],
+    "pass": [
+      {
+        "name": "named-svgs-aria",
+        "title": "Named svgs aria",
+        "fixture": "svg-discernible/extended/pass/named-svgs-aria.html"
+      },
+      {
+        "name": "named-svg-title-child",
+        "title": "Named svg title child",
+        "fixture": "svg-discernible/extended/pass/named-svg-title-child.html"
+      },
+      {
+        "name": "decorative-and-in-controls",
+        "title": "Decorative and in controls",
+        "fixture": "svg-discernible/extended/pass/decorative-and-in-controls.html"
+      }
+    ]
+  }
+}

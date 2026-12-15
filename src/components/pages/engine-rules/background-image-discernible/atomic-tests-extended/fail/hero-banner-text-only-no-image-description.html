@@ -1,0 +1,9 @@
+<!--testconfig
+    "testedClass": "Rules.BackgroundImageDiscernible",
+    "expect": {
+        "failedNodes": ["#vt"]
+    }
+-->
+<!-- Photo hero conveys content but only has the visible heading, no sr-only description. -->
+<style>.hero{background-image:url("/img/hero-team.jpg");background-size:cover;height:280px;padding:24px;color:#fff}</style>
+<section id="vt" class="hero"><h1>Built by a team of 40 makers</h1><a href="/about">Meet us</a></section>

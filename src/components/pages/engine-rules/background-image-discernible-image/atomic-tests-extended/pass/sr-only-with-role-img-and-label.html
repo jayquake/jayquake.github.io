@@ -1,0 +1,9 @@
+<!--testconfig
+    "testedClass": "Rules.BackgroundImageDiscernibleImage",
+    "expect": {
+        "failedNodes": []
+    }
+-->
+<!-- sr-only child exposed as image with an accessible name. -->
+<style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.hero{background-image:url("/img/hero.jpg");background-size:cover;height:240px}</style>
+<section class="hero"><span class="sr-only" role="img" aria-label="Mountain cabin at dusk"></span><h1>Stay with us</h1></section>

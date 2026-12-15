@@ -1,0 +1,16 @@
+<!--testconfig
+    "testedClass": "Rules.AltMisuse",
+    "expect": {
+        "failedNodes": []
+    }
+-->
+<!-- Empty alt on img is valid; aria-label on a button is not alt misuse. -->
+<article class="product-card" style="width:260px;font-family:sans-serif">
+  <a class="product-link" href="/products/linen-shirt">
+    <img src="/img/divider.png" alt="" width="240" height="4" />
+    <span class="product-name">Relaxed Linen Shirt</span>
+  </a>
+  <p class="price">$64.00</p>
+  <button type="button" aria-label="Add to wishlist">♡</button>
+  <button type="button" class="add-to-cart">Add to cart</button>
+</article>

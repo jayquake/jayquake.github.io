@@ -5,6 +5,7 @@ import { useLocation } from "react-router-dom";
 import UnifiedExamplePage from "./UnifiedExamplePage";
 import { useLibraryLocation } from "../../hooks/useLibraryLocation";
 import { useResolvedHtmlExamples } from "../../hooks/useResolvedHtmlExamples";
+import { useExtendedExamples } from "../../hooks/useExtendedExamples";
 import { legacyExamples } from "../../lib/examplePage";
 import { parseSlug, ruleKey } from "../../lib/libraryLocation";
 
@@ -35,7 +36,12 @@ function LegacyExamplePage({ variant, itemContent, itemDescription, helpText, be
 }
 
 function EngineExamplePage({ variant, ruleId, title, description, helpText, bestPractices, fixSteps, htmlExamples }) {
-  const examples = useResolvedHtmlExamples(htmlExamples);
+  const extended = useExtendedExamples(ruleId, variant);
+  const allExamples = useMemo(
+    () => (extended.length ? [...htmlExamples, ...extended] : htmlExamples),
+    [htmlExamples, extended]
+  );
+  const examples = useResolvedHtmlExamples(allExamples);
   if (!examples) return null;
   return (
     <UnifiedExamplePage

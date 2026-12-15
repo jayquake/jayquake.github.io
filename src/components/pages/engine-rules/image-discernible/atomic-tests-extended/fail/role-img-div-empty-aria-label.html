@@ -1,0 +1,17 @@
+<!--testconfig
+    "testedClass": "Rules.ImageDiscernible",
+    "knownIssue": "Engine treats text content of role=img as its name; per ARIA, role=img is named from author only (aria-label/labelledby).",
+    "expect": {
+        "failedNodes": ["#vt"]
+    }
+-->
+<!-- Star rating drawn with role=img but empty aria-label. -->
+<article class="product-card" style="width:260px;font-family:sans-serif">
+  <a class="product-link" href="/products/linen-shirt">
+    <img src="/img/linen-shirt.jpg" alt="Relaxed linen shirt" width="240" height="240" />
+    <span class="product-name">Relaxed Linen Shirt</span>
+  </a>
+  <p class="price">$64.00</p>
+  <div id="vt" role="img" aria-label="" class="stars" style="width:80px;height:16px">★★★★☆</div>
+  <button type="button" class="add-to-cart">Add to cart</button>
+</article>

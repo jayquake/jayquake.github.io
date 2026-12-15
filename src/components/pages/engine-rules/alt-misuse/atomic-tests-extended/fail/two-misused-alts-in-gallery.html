@@ -1,0 +1,14 @@
+<!--testconfig
+    "testedClass": "Rules.AltMisuse",
+    "expect": {
+        "failedNodes": ["#vt1","#vt2"]
+    }
+-->
+<!-- Multiple non-image elements with alt on one page must all be reported. -->
+<div class="gallery">
+  <figure>
+    <img src="/img/g1.jpg" alt="Shirt folded on a chair" width="160" height="160" />
+    <figcaption id="vt1" alt="caption">Folded view</figcaption>
+  </figure>
+  <button id="vt2" type="button" class="next" alt="Next image">Next</button>
+</div>

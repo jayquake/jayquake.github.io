@@ -1,0 +1,10 @@
+<!--testconfig
+    "testedClass": "Rules.PixelImageNotDiscernible",
+    "expect": {
+        "failedNodes": ["#vt"]
+    }
+-->
+<!-- Tracking pixel with alt text gets announced to screen readers. -->
+<footer class="site-footer"><p>© Northwind</p>
+  <img id="vt" src="/px/collect.gif?id=42" width="1" height="1" alt="tracking pixel" />
+</footer>

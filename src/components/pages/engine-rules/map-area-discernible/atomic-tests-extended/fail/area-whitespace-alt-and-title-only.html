@@ -1,0 +1,9 @@
+<!--testconfig
+    "testedClass": "Rules.MapAreaDiscernible",
+    "expect": {
+        "failedNodes": ["#vt"]
+    }
+-->
+<!-- Alt of only spaces; a title attribute is relied on instead. -->
+<img src="/img/menu.png" usemap="#menu" alt="Menu board" width="300" height="200" />
+<map name="menu"><area id="vt" shape="rect" coords="0,0,300,200" href="/menu" alt="   " /></map>

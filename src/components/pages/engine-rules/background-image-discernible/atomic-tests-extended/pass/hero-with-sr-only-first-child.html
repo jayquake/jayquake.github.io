@@ -1,0 +1,9 @@
+<!--testconfig
+    "testedClass": "Rules.BackgroundImageDiscernible",
+    "expect": {
+        "failedNodes": []
+    }
+-->
+<!-- First discernible child is an sr-only description of the photo. -->
+<style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.hero{background-image:url("/img/hero-team.jpg");background-size:cover;height:280px;color:#fff}</style>
+<section class="hero"><span class="sr-only">Team of makers in the workshop</span><h1>Built by 40 makers</h1></section>

@@ -1,0 +1,16 @@
+<!--testconfig
+    "testedClass": "Rules.ImageMisuse",
+    "expect": {
+        "failedNodes": ["#vt"]
+    }
+-->
+<!-- Visible text container turned into an image (text hidden from AT). -->
+<article class="product-card" style="width:260px;font-family:sans-serif">
+  <a class="product-link" href="/products/linen-shirt">
+    <img src="/img/p.jpg" alt="Linen shirt" width="240" height="240" />
+    <span class="product-name">Relaxed Linen Shirt</span>
+  </a>
+  <p class="price">$64.00</p>
+  <span id="vt" role="img" aria-label="Rated 4.5 out of 5">4.5 ★ (120 reviews)</span>
+  <button type="button" class="add-to-cart">Add to cart</button>
+</article>
