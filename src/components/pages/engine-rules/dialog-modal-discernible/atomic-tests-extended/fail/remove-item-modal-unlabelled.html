@@ -1,0 +1,24 @@
+<!--testconfig
+    "testedClass": "Rules.DialogModalDiscernible",
+    "expect": {
+        "failedNodes": ["#vt"]
+    }
+-->
+<!-- Confirmation modal has role="dialog" and a visible heading, but nothing links the heading as its name. -->
+<style>
+  body { margin: 0; font-family: sans-serif; }
+  .backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 1000; }
+  .panel { position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 480px; background: #fff; border-radius: 8px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,.3); z-index: 1001; }
+  .panel .close { position: absolute; top: 12px; right: 12px; background: none; border: 0; font-size: 20px; cursor: pointer; }
+  .actions { margin-top: 16px; text-align: right; }
+  .actions button { padding: 8px 16px; margin-left: 8px; }
+</style>
+<header><a href="/">Northwind Outfitters</a></header>
+<main><h1>Your basket</h1><p>2 items, $150.00</p><button type="button" id="checkout">Checkout</button></main>
+<div class="backdrop"></div>
+<div id="vt" class="panel" role="dialog" aria-modal="true">
+  <button type="button" class="close" aria-label="Close">&times;</button>
+  <h2 id="dlg-title">Remove item?</h2>
+  <p>Relaxed Linen Shirt will be removed from your basket.</p>
+  <div class="actions"><button type="button">Cancel</button><button type="button" id="confirm">Remove</button></div>
+</div>

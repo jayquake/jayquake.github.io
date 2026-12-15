@@ -1,0 +1,24 @@
+<!--testconfig
+    "testedClass": "Rules.TableColumnHeader",
+    "expect": {
+        "failedNodes": []
+    }
+-->
+<!-- Div-based ARIA table with role="columnheader" header cells. -->
+<style>
+  body { font-family: sans-serif; }
+  table { border-collapse: collapse; margin: 16px 0; }
+  th, td { border: 1px solid #ccc; padding: 6px 12px; text-align: left; }
+  .hdr { font-weight: bold; background: #f2f4f7; }
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+</style>
+<style>.row{display:flex}.row>div{width:140px;border:1px solid #ccc;padding:6px 12px}</style>
+<div role="table" aria-label="Team members">
+  <div role="rowgroup">
+    <div role="row" class="row"><div role="columnheader" class="hdr">Name</div><div role="columnheader" class="hdr">Role</div><div role="columnheader" class="hdr">Location</div></div>
+  </div>
+  <div role="rowgroup">
+    <div role="row" class="row"><div role="cell">Ana Silva</div><div role="cell">Designer</div><div role="cell">Lisbon</div></div>
+    <div role="row" class="row"><div role="cell">Tom Berg</div><div role="cell">Engineer</div><div role="cell">Oslo</div></div>
+  </div>
+</div>

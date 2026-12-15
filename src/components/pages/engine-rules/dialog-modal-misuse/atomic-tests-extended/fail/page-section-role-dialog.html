@@ -1,0 +1,15 @@
+<!--testconfig
+    "testedClass": "Rules.DialogModalMisuse",
+    "expect": {
+        "failedNodes": ["#vt"]
+    }
+-->
+<!-- Whole checkout form section wrongly wrapped in role="dialog". -->
+<main>
+  <h1>Checkout</h1>
+  <section id="vt" role="dialog" aria-modal="true" aria-label="Shipping address">
+    <label for="a1">Address</label> <input id="a1" type="text" />
+    <label for="c1">City</label> <input id="c1" type="text" />
+    <button type="submit">Continue to payment</button>
+  </section>
+</main>

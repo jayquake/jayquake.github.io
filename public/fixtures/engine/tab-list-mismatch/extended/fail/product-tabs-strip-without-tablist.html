@@ -1,0 +1,20 @@
+<!-- Tabs have role="tab" but their container strip has no role="tablist". -->
+<style>
+  .product-tabs { font-family: sans-serif; max-width: 640px; }
+  .tab-strip { display: flex; gap: 4px; border-bottom: 2px solid #ccd; }
+  .tab-strip button { padding: 8px 16px; border: 1px solid #ccd; border-bottom: none; border-radius: 6px 6px 0 0; background: #eef; font-weight: bold; cursor: pointer; }
+  .tab-strip button.active { background: #fff; border-top: 4px solid #2474d6; }
+  .panel { border: 1px solid #ccd; border-top: none; padding: 16px; min-height: 6em; }
+  .panel.hidden { display: none; }
+</style>
+<section class="product-tabs">
+  <h2 id="details-heading">Product details</h2>
+  <div class="tab-strip" id="tl" aria-labelledby="details-heading">
+    <button type="button" id="tab-description" class="active" role="tab" aria-selected="true" aria-controls="panel-description">Description</button>
+    <button type="button" id="tab-sizing" class="" role="tab" aria-selected="false" aria-controls="panel-sizing" tabindex="-1">Size &amp; fit</button>
+    <button type="button" id="tab-reviews" class="" role="tab" aria-selected="false" aria-controls="panel-reviews" tabindex="-1">Reviews (24)</button>
+  </div>
+  <div id="panel-description" class="panel" role="tabpanel" aria-labelledby="tab-description" tabindex="0"><p>Lightweight linen shirt with a relaxed fit, mother-of-pearl buttons and a single chest pocket.</p></div>
+  <div id="panel-sizing" class="panel hidden" role="tabpanel" aria-labelledby="tab-sizing" tabindex="0"><p>Model is 185 cm and wears a size M. Runs slightly large; size down for a closer fit.</p></div>
+  <div id="panel-reviews" class="panel hidden" role="tabpanel" aria-labelledby="tab-reviews" tabindex="0"><p>Rated 4.6 out of 5. &ldquo;Breathable and soft after the first wash.&rdquo;</p></div>
+</section>

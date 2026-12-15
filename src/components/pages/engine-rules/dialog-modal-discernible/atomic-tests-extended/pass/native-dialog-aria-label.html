@@ -1,0 +1,14 @@
+<!--testconfig
+    "testedClass": "Rules.DialogModalDiscernible",
+    "expect": {
+        "failedNodes": []
+    }
+-->
+<!-- Native modal <dialog> named with aria-label. -->
+<header><a href="/">Northwind Outfitters</a></header>
+<main><h1>Your basket</h1><p>2 items, $150.00</p><button type="button" id="checkout">Checkout</button></main>
+<dialog id="vt" aria-label="Session expiring">
+  <p>You will be signed out in 2 minutes.</p>
+  <button type="button">Stay signed in</button>
+</dialog>
+<script>document.getElementById("vt").showModal();</script>

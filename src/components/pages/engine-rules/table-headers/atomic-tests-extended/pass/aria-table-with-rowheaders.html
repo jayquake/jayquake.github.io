@@ -1,0 +1,12 @@
+<!--testconfig
+    "testedClass": "Rules.TableHeaders",
+    "expect": {
+        "failedNodes": []
+    }
+-->
+<!-- ARIA table where each row starts with role="rowheader". -->
+<div role="table" aria-label="Opening hours">
+  <div role="row"><span role="rowheader">Monday</span> <span role="cell">9:00 – 18:00</span></div>
+  <div role="row"><span role="rowheader">Saturday</span> <span role="cell">10:00 – 16:00</span></div>
+  <div role="row"><span role="rowheader">Sunday</span> <span role="cell">Closed</span></div>
+</div>

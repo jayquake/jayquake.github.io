@@ -1,0 +1,14 @@
+<!--testconfig
+    "testedClass": "Rules.TableMisuse",
+    "expect": {
+        "failedNodes": ["#vt"]
+    }
+-->
+<!-- Signup form aligned with a borderless table: label cell, input cell. -->
+<form action="/subscribe">
+  <table id="vt" cellpadding="4" border="0">
+    <tr><td><label for="n">Name</label></td><td><input id="n" type="text" /></td></tr>
+    <tr><td><label for="e">Email</label></td><td><input id="e" type="email" /></td></tr>
+    <tr><td></td><td><button type="submit">Subscribe</button></td></tr>
+  </table>
+</form>

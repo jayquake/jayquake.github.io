@@ -107,6 +107,115 @@
       }
     ]
   },
+  "dialog-modal-discernible": {
+    "fail": [
+      {
+        "name": "remove-item-modal-unlabelled",
+        "title": "Remove item modal unlabelled",
+        "fixture": "dialog-modal-discernible/extended/fail/remove-item-modal-unlabelled.html"
+      },
+      {
+        "name": "labelledby-points-to-missing-id",
+        "title": "Labelledby points to missing id",
+        "fixture": "dialog-modal-discernible/extended/fail/labelledby-points-to-missing-id.html"
+      },
+      {
+        "name": "native-dialog-showmodal-unlabelled",
+        "title": "Native dialog showmodal unlabelled",
+        "fixture": "dialog-modal-discernible/extended/fail/native-dialog-showmodal-unlabelled.html"
+      }
+    ],
+    "pass": [
+      {
+        "name": "remove-item-modal-labelledby",
+        "title": "Remove item modal labelledby",
+        "fixture": "dialog-modal-discernible/extended/pass/remove-item-modal-labelledby.html"
+      },
+      {
+        "name": "native-dialog-aria-label",
+        "title": "Native dialog aria label",
+        "fixture": "dialog-modal-discernible/extended/pass/native-dialog-aria-label.html"
+      },
+      {
+        "name": "closed-dialog-unlabelled",
+        "title": "Closed dialog unlabelled",
+        "fixture": "dialog-modal-discernible/extended/pass/closed-dialog-unlabelled.html"
+      }
+    ]
+  },
+  "dialog-modal-focus": {
+    "fail": [
+      {
+        "name": "modal-open-focus-left-on-page",
+        "title": "Modal open focus left on page",
+        "fixture": "dialog-modal-focus/extended/fail/modal-open-focus-left-on-page.html"
+      },
+      {
+        "name": "visual-modal-focus-on-body",
+        "title": "Visual modal focus on body",
+        "fixture": "dialog-modal-focus/extended/fail/visual-modal-focus-on-body.html"
+      }
+    ],
+    "pass": [
+      {
+        "name": "focus-moved-to-primary-action",
+        "title": "Focus moved to primary action",
+        "fixture": "dialog-modal-focus/extended/pass/focus-moved-to-primary-action.html"
+      },
+      {
+        "name": "focus-on-close-button-autofocus",
+        "title": "Focus on close button autofocus",
+        "fixture": "dialog-modal-focus/extended/pass/focus-on-close-button-autofocus.html"
+      }
+    ]
+  },
+  "dialog-modal-mismatch": {
+    "fail": [
+      {
+        "name": "remove-item-modal-no-semantics",
+        "title": "Remove item modal no semantics",
+        "fixture": "dialog-modal-mismatch/extended/fail/remove-item-modal-no-semantics.html"
+      },
+      {
+        "name": "newsletter-popup-no-semantics",
+        "title": "Newsletter popup no semantics",
+        "fixture": "dialog-modal-mismatch/extended/fail/newsletter-popup-no-semantics.html"
+      }
+    ],
+    "pass": [
+      {
+        "name": "remove-item-modal-dialog-role",
+        "title": "Remove item modal dialog role",
+        "fixture": "dialog-modal-mismatch/extended/pass/remove-item-modal-dialog-role.html"
+      },
+      {
+        "name": "native-dialog-showmodal",
+        "title": "Native dialog showmodal",
+        "fixture": "dialog-modal-mismatch/extended/pass/native-dialog-showmodal.html"
+      }
+    ]
+  },
+  "dialog-modal-misuse": {
+    "fail": [
+      {
+        "name": "inline-promo-card-role-dialog",
+        "title": "Inline promo card role dialog",
+        "fixture": "dialog-modal-misuse/extended/fail/inline-promo-card-role-dialog.html"
+      },
+      {
+        "name": "page-section-role-dialog",
+        "title": "Page section role dialog",
+        "fixture": "dialog-modal-misuse/extended/fail/page-section-role-dialog.html"
+      }
+    ],
+    "pass": [
+      {
+        "name": "remove-item-modal-dialog-role",
+        "title": "Remove item modal dialog role",
+        "fixture": "dialog-modal-misuse/extended/pass/remove-item-modal-dialog-role.html"
+      }
+    ]
+  },
   "figure-discernible": {
     "fail": [
       {
@@ -731,6 +840,253 @@
         "name": "decorative-and-in-controls",
         "title": "Decorative and in controls",
         "fixture": "svg-discernible/extended/pass/decorative-and-in-controls.html"
+      }
+    ]
+  },
+  "tab-list-mismatch": {
+    "fail": [
+      {
+        "name": "product-tabs-strip-without-tablist",
+        "title": "Product tabs strip without tablist",
+        "fixture": "tab-list-mismatch/extended/fail/product-tabs-strip-without-tablist.html"
+      }
+    ],
+    "pass": [
+      {
+        "name": "product-tabs-complete",
+        "title": "Product tabs complete",
+        "fixture": "tab-list-mismatch/extended/pass/product-tabs-complete.html"
+      }
+    ]
+  },
+  "tab-list-misuse": {
+    "fail": [
+      {
+        "name": "breadcrumb-list-as-tablist",
+        "title": "Breadcrumb list as tablist",
+        "fixture": "tab-list-misuse/extended/fail/breadcrumb-list-as-tablist.html"
+      }
+    ],
+    "pass": [
+      {
+        "name": "product-tabs-complete",
+        "title": "Product tabs complete",
+        "fixture": "tab-list-misuse/extended/pass/product-tabs-complete.html"
+      }
+    ]
+  },
+  "tab-mismatch": {
+    "fail": [
+      {
+        "name": "product-tabs-plain-buttons",
+        "title": "Product tabs plain buttons",
+        "fixture": "tab-mismatch/extended/fail/product-tabs-plain-buttons.html"
+      }
+    ],
+    "pass": [
+      {
+        "name": "product-tabs-complete",
+        "title": "Product tabs complete",
+        "fixture": "tab-mismatch/extended/pass/product-tabs-complete.html"
+      }
+    ]
+  },
+  "tab-misuse": {
+    "fail": [
+      {
+        "name": "add-to-cart-button-role-tab",
+        "title": "Add to cart button role tab",
+        "fixture": "tab-misuse/extended/fail/add-to-cart-button-role-tab.html"
+      },
+      {
+        "name": "footer-link-role-tab",
+        "title": "Footer link role tab",
+        "fixture": "tab-misuse/extended/fail/footer-link-role-tab.html"
+      }
+    ],
+    "pass": [
+      {
+        "name": "product-tabs-complete",
+        "title": "Product tabs complete",
+        "fixture": "tab-misuse/extended/pass/product-tabs-complete.html"
+      }
+    ]
+  },
+  "tab-panel-mismatch": {
+    "fail": [
+      {
+        "name": "product-tabs-panels-without-role",
+        "title": "Product tabs panels without role",
+        "fixture": "tab-panel-mismatch/extended/fail/product-tabs-panels-without-role.html"
+      }
+    ],
+    "pass": [
+      {
+        "name": "product-tabs-complete",
+        "title": "Product tabs complete",
+        "fixture": "tab-panel-mismatch/extended/pass/product-tabs-complete.html"
+      }
+    ]
+  },
+  "tab-panel-misuse": {
+    "fail": [
+      {
+        "name": "promo-banner-role-tabpanel",
+        "title": "Promo banner role tabpanel",
+        "fixture": "tab-panel-misuse/extended/fail/promo-banner-role-tabpanel.html"
+      }
+    ],
+    "pass": [
+      {
+        "name": "product-tabs-complete",
+        "title": "Product tabs complete",
+        "fixture": "tab-panel-misuse/extended/pass/product-tabs-complete.html"
+      }
+    ]
+  },
+  "table-column-header": {
+    "fail": [
+      {
+        "name": "orders-thead-bold-tds",
+        "title": "Orders thead bold tds",
+        "fixture": "table-column-header/extended/fail/orders-thead-bold-tds.html"
+      },
+      {
+        "name": "pricing-first-row-strong",
+        "title": "Pricing first row strong",
+        "fixture": "table-column-header/extended/fail/pricing-first-row-strong.html"
+      },
+      {
+        "name": "aria-grid-cells-styled-as-headers",
+        "title": "Aria grid cells styled as headers",
+        "fixture": "table-column-header/extended/fail/aria-grid-cells-styled-as-headers.html"
+      }
+    ],
+    "pass": [
+      {
+        "name": "orders-th-scope-col",
+        "title": "Orders th scope col",
+        "fixture": "table-column-header/extended/pass/orders-th-scope-col.html"
+      },
+      {
+        "name": "aria-grid-columnheaders",
+        "title": "Aria grid columnheaders",
+        "fixture": "table-column-header/extended/pass/aria-grid-columnheaders.html"
+      }
+    ]
+  },
+  "table-header-not-empty": {
+    "fail": [
+      {
+        "name": "matrix-empty-corner-th",
+        "title": "Matrix empty corner th",
+        "fixture": "table-header-not-empty/extended/fail/matrix-empty-corner-th.html"
+      },
+      {
+        "name": "actions-column-header-blank",
+        "title": "Actions column header blank",
+        "fixture": "table-header-not-empty/extended/fail/actions-column-header-blank.html"
+      },
+      {
+        "name": "select-all-header-decorative-icon",
+        "title": "Select all header decorative icon",
+        "fixture": "table-header-not-empty/extended/fail/select-all-header-decorative-icon.html"
+      }
+    ],
+    "pass": [
+      {
+        "name": "actions-header-sr-only-text",
+        "title": "Actions header sr only text",
+        "fixture": "table-header-not-empty/extended/pass/actions-header-sr-only-text.html"
+      },
+      {
+        "name": "corner-cell-is-td",
+        "title": "Corner cell is td",
+        "fixture": "table-header-not-empty/extended/pass/corner-cell-is-td.html"
+      },
+      {
+        "name": "header-named-by-aria-label",
+        "title": "Header named by aria label",
+        "fixture": "table-header-not-empty/extended/pass/header-named-by-aria-label.html"
+      }
+    ]
+  },
+  "table-headers": {
+    "fail": [
+      {
+        "name": "shipping-rates-all-td",
+        "title": "Shipping rates all td",
+        "fixture": "table-headers/extended/fail/shipping-rates-all-td.html"
+      },
+      {
+        "name": "second-table-missing-headers",
+        "title": "Second table missing headers",
+        "fixture": "table-headers/extended/fail/second-table-missing-headers.html"
+      }
+    ],
+    "pass": [
+      {
+        "name": "orders-with-column-headers",
+        "title": "Orders with column headers",
+        "fixture": "table-headers/extended/pass/orders-with-column-headers.html"
+      },
+      {
+        "name": "aria-table-with-rowheaders",
+        "title": "Aria table with rowheaders",
+        "fixture": "table-headers/extended/pass/aria-table-with-rowheaders.html"
+      }
+    ]
+  },
+  "table-misuse": {
+    "fail": [
+      {
+        "name": "page-layout-sidebar-and-content",
+        "title": "Page layout sidebar and content",
+        "fixture": "table-misuse/extended/fail/page-layout-sidebar-and-content.html"
+      },
+      {
+        "name": "newsletter-form-layout",
+        "title": "Newsletter form layout",
+        "fixture": "table-misuse/extended/fail/newsletter-form-layout.html"
+      }
+    ],
+    "pass": [
+      {
+        "name": "orders-data-table",
+        "title": "Orders data table",
+        "fixture": "table-misuse/extended/pass/orders-data-table.html"
+      }
+    ]
+  },
+  "table-not-nested": {
+    "fail": [
+      {
+        "name": "order-lines-table-inside-order-cell",
+        "title": "Order lines table inside order cell",
+        "fixture": "table-not-nested/extended/fail/order-lines-table-inside-order-cell.html"
+      }
+    ],
+    "pass": [
+      {
+        "name": "order-and-lines-as-siblings",
+        "title": "Order and lines as siblings",
+        "fixture": "table-not-nested/extended/pass/order-and-lines-as-siblings.html"
+      }
+    ]
+  },
+  "table-row-header": {
+    "fail": [
+      {
+        "name": "product-specs-bold-first-column",
+        "title": "Product specs bold first column",
+        "fixture": "table-row-header/extended/fail/product-specs-bold-first-column.html"
+      }
+    ],
+    "pass": [
+      {
+        "name": "product-specs-th-scope-row",
+        "title": "Product specs th scope row",
+        "fixture": "table-row-header/extended/pass/product-specs-th-scope-row.html"
       }
     ]
   }
