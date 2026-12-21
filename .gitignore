@@ -59,3 +59,8 @@ secrets*.json
 
 # Playwright MCP session output
 .playwright-mcp/
+
+# Stable Selectors Lab: accessFlow builder fetched at test time (private source, never commit)
+test/stable-selectors-lab/.vendor/
+test/stable-selectors-lab/rw-sources.local.js
+public/stable-selectors-lab/*.local.json

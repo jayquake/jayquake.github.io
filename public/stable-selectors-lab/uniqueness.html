@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="lab-page" content="uniqueness">
+<title>Stable Selectors Lab · Uniqueness</title>
+<link rel="stylesheet" href="lab.css">
+<script src="boot.js"></script>
+</head>
+<body>
+<nav aria-label="Lab pages"><a href="index.html">Lab hub</a></nav>
+<main class="$h:Layout_main">
+<h1>Uniqueness</h1>
+<p class="lab-note">A stable value must match exactly one element. Duplicate hooks give null; the same markup under distinct ids does not.</p>
+<section><h2>A. Duplicate id</h2>
+  <div id="promo" class="$h:Promo"><button class="icon-btn $h:Btn" data-ssl-case="dup-id-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.6L5.2 14A2 2 0 0 0 7 17h12v-2H7.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5H5.2L4.3 2z"/></svg></button></div>
+  <div id="promo" class="$h:Promo"><button class="icon-btn $h:Btn" data-ssl-case="dup-id-2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.6L5.2 14A2 2 0 0 0 7 17h12v-2H7.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5H5.2L4.3 2z"/></svg></button></div>
+</section>
+<section><h2>B. Duplicate data-qa</h2>
+  <div data-qa="tile" class="$sc"><button class="icon-btn" data-ssl-case="dup-qa-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.6L5.2 14A2 2 0 0 0 7 17h12v-2H7.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5H5.2L4.3 2z"/></svg></button></div>
+  <div data-qa="tile" class="$sc"><button class="icon-btn" data-ssl-case="dup-qa-2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.6L5.2 14A2 2 0 0 0 7 17h12v-2H7.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5H5.2L4.3 2z"/></svg></button></div>
+</section>
+<section><h2>C. Hash-only difference</h2>
+  <div class="$h:CompareA"><button class="icon-btn" data-ssl-case="hash-only-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.6L5.2 14A2 2 0 0 0 7 17h12v-2H7.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5H5.2L4.3 2z"/></svg></button></div>
+  <div class="$h:CompareB"><button class="icon-btn" data-ssl-case="hash-only-2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.6L5.2 14A2 2 0 0 0 7 17h12v-2H7.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5H5.2L4.3 2z"/></svg></button></div>
+</section>
+<section><h2>D. Same pair, anchored (control)</h2>
+  <div id="compare-left" class="$h:CompareA"><button class="icon-btn" data-ssl-case="anchored-left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.6L5.2 14A2 2 0 0 0 7 17h12v-2H7.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5H5.2L4.3 2z"/></svg></button></div>
+  <div id="compare-right" class="$h:CompareB"><button class="icon-btn" data-ssl-case="anchored-right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.6L5.2 14A2 2 0 0 0 7 17h12v-2H7.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5H5.2L4.3 2z"/></svg></button></div>
+</section>
+<section><h2>E. Unique test id inside a repeated card (control)</h2>
+  <div class="card" data-testid="product-card-1042"><button class="icon-btn $h:Buy" data-ssl-case="card-anchored"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.6L5.2 14A2 2 0 0 0 7 17h12v-2H7.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5H5.2L4.3 2z"/></svg></button></div>
+  <div class="card"><button class="icon-btn $h:Buy" data-ssl-case="card-unanchored"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.6L5.2 14A2 2 0 0 0 7 17h12v-2H7.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5H5.2L4.3 2z"/></svg></button></div>
+</section>
+</main>
+</body>
+</html>

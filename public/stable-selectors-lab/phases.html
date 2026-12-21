@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="lab-page" content="phases">
+<title>Stable Selectors Lab · Phases</title>
+<link rel="stylesheet" href="lab.css">
+<script src="boot.js"></script>
+</head>
+<body>
+<nav aria-label="Lab pages"><a href="index.html">Lab hub</a></nav>
+<main class="$h:Layout_main">
+<h1>Phases</h1>
+<p class="lab-note">Scan in phase 1, switch config to phase 2, scan again. Removed elements must not keep a match; a new element must not inherit an old issue; a renamed test id is a new element.</p>
+<section class="$h:Slots">
+  <button class="icon-btn $h:Slot" data-testid="stays" data-ssl-case="stays"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.6L5.2 14A2 2 0 0 0 7 17h12v-2H7.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5H5.2L4.3 2z"/></svg></button>
+  <button class="icon-btn $h:Slot" data-testid="removed-in-2" data-ssl-phase="1" data-ssl-case="removed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.6L5.2 14A2 2 0 0 0 7 17h12v-2H7.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5H5.2L4.3 2z"/></svg></button>
+  <button class="icon-btn $h:Slot" data-testid="added-in-2" data-ssl-phase="2" data-ssl-case="added"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.6L5.2 14A2 2 0 0 0 7 17h12v-2H7.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5H5.2L4.3 2z"/></svg></button>
+  <button class="icon-btn $h:Slot" data-testid="checkout-v1" data-ssl-phase="1" data-ssl-case="drift-before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.6L5.2 14A2 2 0 0 0 7 17h12v-2H7.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5H5.2L4.3 2z"/></svg></button>
+  <button class="icon-btn $h:Slot" data-testid="checkout-v2" data-ssl-phase="2" data-ssl-case="drift-after"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.6L5.2 14A2 2 0 0 0 7 17h12v-2H7.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5H5.2L4.3 2z"/></svg></button>
+  <button class="icon-btn $h:Slot" data-testid="fixed-in-2" data-ssl-phase="1" data-ssl-case="fixed-before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.6L5.2 14A2 2 0 0 0 7 17h12v-2H7.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5H5.2L4.3 2z"/></svg></button>
+  <button class="icon-btn $h:Slot" data-testid="fixed-in-2" aria-label="Checkout" data-ssl-phase="2" data-ssl-case="fixed-after"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.6L5.2 14A2 2 0 0 0 7 17h12v-2H7.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5H5.2L4.3 2z"/></svg></button>
+</section>
+</main>
+</body>
+</html>

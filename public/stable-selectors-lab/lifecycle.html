@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="lab-page" content="lifecycle">
+<title>Stable Selectors Lab · Lifecycle</title>
+<link rel="stylesheet" href="lab.css">
+<script src="boot.js"></script>
+</head>
+<body>
+<nav aria-label="Lab pages"><a href="index.html">Lab hub</a></nav>
+<main class="$h:Layout_main">
+<h1>Lifecycle</h1>
+<p class="lab-note">Set each issue's status after scan 1, rescan, and expect the status, issue id and remediation data to survive the selector change.</p>
+<section class="$sc">
+  <button class="icon-btn $h:Btn" data-testid="dismiss-me" data-ssl-case="dismiss"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.6L5.2 14A2 2 0 0 0 7 17h12v-2H7.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5H5.2L4.3 2z"/></svg></button>
+  <button class="icon-btn $h:Btn" data-testid="resolve-me" data-ssl-case="resolve"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.6L5.2 14A2 2 0 0 0 7 17h12v-2H7.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5H5.2L4.3 2z"/></svg></button>
+  <button class="icon-btn $h:Btn" data-testid="leave-open" data-ssl-case="open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.6L5.2 14A2 2 0 0 0 7 17h12v-2H7.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5H5.2L4.3 2z"/></svg></button>
+  <button class="icon-btn $h:Btn" data-testid="reopen-me" data-ssl-case="reopen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.6L5.2 14A2 2 0 0 0 7 17h12v-2H7.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5H5.2L4.3 2z"/></svg></button>
+  <img src="img/returns-badge.svg" width="320" height="240" data-testid="remediated-img" class="$h:Img" data-ssl-case="remediation">
+</section>
+</main>
+</body>
+</html>

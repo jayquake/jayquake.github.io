@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="lab-page" content="frameworks">
+<title>Stable Selectors Lab · Frameworks</title>
+<link rel="stylesheet" href="lab.css">
+<script src="boot.js"></script>
+</head>
+<body>
+<nav aria-label="Lab pages"><a href="index.html">Lab hub</a></nav>
+<main class="$h:Layout_main">
+<h1>Frameworks</h1>
+<p class="lab-note">Vue data-v-*, Angular _ngcontent/_nghost, Radix, Headless UI, MUI, Ember and React useId values. Elements with a test hook match; elements with only generated ids give null.</p>
+<section data-v-$Post><button class="icon-btn" data-v-$Post data-cy="like-post-7" data-ssl-case="vue-cy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.6L5.2 14A2 2 0 0 0 7 17h12v-2H7.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5H5.2L4.3 2z"/></svg></button><button class="icon-btn" data-v-$Post id="$id:react" data-ssl-case="vue-none"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.6L5.2 14A2 2 0 0 0 7 17h12v-2H7.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5H5.2L4.3 2z"/></svg></button></section>
+<section _nghost-$Shell><div _ngcontent-$Shell data-test-id="user-menu"><button class="icon-btn" _ngcontent-$Shell id="$id:radix" aria-controls="$id:radix@menu" data-ssl-case="ng-radix-anchored"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.6L5.2 14A2 2 0 0 0 7 17h12v-2H7.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5H5.2L4.3 2z"/></svg></button></div><div id="$id:radix@menu" role="menu" aria-label="User"></div></section>
+<section><button class="icon-btn" id="$id:headless" data-ssl-case="headless-none"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.6L5.2 14A2 2 0 0 0 7 17h12v-2H7.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5H5.2L4.3 2z"/></svg></button><button class="icon-btn" id="$id:ember" data-ssl-case="ember-none"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.6L5.2 14A2 2 0 0 0 7 17h12v-2H7.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5H5.2L4.3 2z"/></svg></button></section>
+<form class="$em:form"><label for="$id:mui@email">Email</label><input id="$id:mui@email" type="email"><input id="$id:react" type="text" data-ssl-case="react-id-input"></form>
+</main>
+</body>
+</html>

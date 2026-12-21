@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="lab-page" content="rw-shopify-pdp">
+<title>Stable Selectors Lab · Real world: Shopify product page</title>
+<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="rw.css">
+<script src="boot.js"></script>
+</head>
+<body class="template-product grid-classic aos-initialized is-loaded" data-animations="true">
+<nav aria-label="Lab pages"><a href="index.html">Lab hub</a></nav>
+<header class="lab-header"><h1>Shopify product page</h1><p class="lab-note">AC-4173: a Shopify product page with jQuery UI style tabs (tabs-&lt;random&gt;) and a Yotpo star summary. Built from DOM captured on a live site (2026-12-21); text, names and images are replaced.</p></header>
+<div class="container" data-site-container=""><main role="main" id="MainContent" class="main-content"><div id="shopify-section-$id:tpl@t1__main" class="shopify-section section-overlay-header"><product-info id="MainProduct--$id:tpl@t1__main" class="index-product section-padding color-scheme-1" data-section="$id:tpl@t1__main" data-section-id="$id:tpl@t1__main" data-product-handle="item-1" data-product-id="8875208769707" data-enable-history-state="true" data-url="/products/item-1" data-overlay-header="" data-sticky-enabled="true" data-variant-image-scroll="false"><product-sticky class="product__wrapper product__wrapper--thumbnails product__wrapper--small" data-product=""><div class="product__wrapper__inner"><div class="product__page"><div class="product__content"><div class="form__wrapper form__wrapper--modern show-product-notification" data-form-wrapper=""><div class="form__width"><div class="product__block product__block--buttons block-padding color-scheme-1"><product-form class="product-form" data-hide-errors="false" data-section-id="$id:tpl@t1__main"><div class="product__submit product__submit--spb"><form method="post" id="product-form-$id:tpl@t1__main" accept-charset="UTF-8" class="form" enctype="multipart/form-data" novalidate="novalidate" data-type="add-to-cart-form" data-product-form="" data-error-message-position="cart"><div class="product__submit__buttons"><div class="product__submit__item product__submit__item--inline"><button id="ProductSubmitButton-$id:tpl@t1__main" type="submit" name="add" class="btn btn--large btn--solid btn--primary" data-preorder="false" data-add-to-cart="" aria-haspopup="dialog" data-ssl-case="product-submit">
+                <span class="btn__text" data-add-to-cart-text="">text item detail<span class="btn__price" data-sale-label="Sale price" data-regular-label="Regular price">item</span></span>
+                <span class="btn__added">&nbsp;</span>
+
+                <span class="btn__loader">
+                  <svg height="18" width="18" class=" svg-loader">
+                    <circle r="7" cx="9" cy="9"></circle>
+                    <circle stroke-dasharray="87.96459430051421 87.96459430051421" r="7" cx="9" cy="9"></circle>
+                  </svg>
+                </span>
+              </button><div id="Quantity-Form-$id:tpl@t1__main" class="product-form__input product-form__quantity"><quantity-input data-url="/products/item-1" data-section="$id:tpl@t1__main"><div class="quantity">
+          <button class="quantity__button quantity__minus disabled" name="minus" type="button" data-ssl-case="quantity-minus">
+            <span class="visually-hidden">content value Sample text item detail</span><svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-minus" viewBox="0 0 24 24"><path stroke="#000" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+          <input class="quantity__input" type="number" name="quantity" id="Quantity-$id:tpl@t1__main" data-quantity-input="" data-cart-quantity="0" data-min="1" min="1" step="1" form="product-form-$id:tpl@t1__main">
+          <button class="quantity__button quantity__plus" name="plus" type="button" data-ssl-case="quantity-plus">
+            <span class="visually-hidden">item detail label option content value</span><svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-plus" viewBox="0 0 24 24"><path stroke="#000" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+        </div>
+      </quantity-input></div></div></div></form></div></product-form></div><div class="product__app-block" data-app-block="ASURsaTNpeUc0WUplZ__yotpo_star_rating"><div id="shopify-block-ASURsaTNpeUc0WUplZ__yotpo_star_rating" class="shopify-block shopify-app-block"><div class="yotpo-widget-instance" data-yotpo-instance-id="841555" data-yotpo-product-id="8875208769707" data-yotpo-cart-product-id="" data-yotpo-section-id="product" data-yotpo-preloaded-data="" data-yotpo-element-loaded="true" data-yotpo-widget-uuid="0fd6c7c4-4137-487d-ace0-1864cf1cac6a"><div class="yotpo-reviews-star-ratings-widget yotpo-star-ratings-widget-override-css yotpo-device-laptop yotpo-display-m" id="yotpo-reviews-star-ratings-widget">
+		<div class="yotpo-widget-clear yotpo-bottom-line-scroll-panel">
+
+        <!-- The bottom line and the assistant button are one row. The panel
+             around them switches to flex-direction: column whenever the
+             highly-rated topics show without a write-a-review button, and
+             that would otherwise drop the button onto its own line and
+             centre it horizontally. Wrapping them keeps the pair together in
+             both directions, and owns the gap between them.
+
+             display: contents when the button is hidden, so the bottom line
+             stays a direct child of the panel exactly as before and nothing
+             about the existing layout changes. -->
+        <div class="yotpo-sr-bottom-line-row">
+            <!--v-if-->
+
+            <button class="yotpo-sr-bottom-line-summary yotpo-sr-bottom-line-button" type="button" data-ssl-case="star-summary">
+    <span>
+        <span aria-hidden="true">
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg" class="star-container yotpo-sr-star-full" width="15" height="15">
+	    <defs>
+		    <linearGradient id="yotpo_stars_gradient_$id:float@c2">
+		        <stop offset="100%" stop-color="rgba(231,114,27,1)"></stop>
+		        <stop stop-opacity="1" offset="100%" stop-color="#FFFFFF"></stop>
+			</linearGradient>
+		</defs>
+		<path stroke="rgba(231,114,27,1)" fill="url('#yotpo_stars_gradient_$id:float@c2')"></path>
+	</svg><svg aria-hidden="true" focusable="false" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg" class="star-container yotpo-sr-star-full" width="15" height="15">
+	    <defs>
+		    <linearGradient id="yotpo_stars_gradient_$id:float@c3">
+		        <stop offset="100%" stop-color="rgba(231,114,27,1)"></stop>
+		        <stop stop-opacity="1" offset="100%" stop-color="#FFFFFF"></stop>
+			</linearGradient>
+		</defs>
+		<path stroke="rgba(231,114,27,1)" fill="url('#yotpo_stars_gradient_$id:float@c3')"></path>
+	</svg><svg aria-hidden="true" focusable="false" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg" class="star-container yotpo-sr-star-full" width="15" height="15">
+	    <defs>
+		    <linearGradient id="yotpo_stars_gradient_$id:float@c4">
+		        <stop offset="100%" stop-color="rgba(231,114,27,1)"></stop>
+		        <stop stop-opacity="1" offset="100%" stop-color="#FFFFFF"></stop>
+			</linearGradient>
+		</defs>
+		<path stroke="rgba(231,114,27,1)" fill="url('#yotpo_stars_gradient_$id:float@c4')"></path>
+	</svg><svg aria-hidden="true" focusable="false" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg" class="star-container yotpo-sr-star-full" width="15" height="15">
+	    <defs>
+		    <linearGradient id="yotpo_stars_gradient_$id:float@c5">
+		        <stop offset="100%" stop-color="rgba(231,114,27,1)"></stop>
+		        <stop stop-opacity="1" offset="100%" stop-color="#FFFFFF"></stop>
+			</linearGradient>
+		</defs>
+		<path stroke="rgba(231,114,27,1)" fill="url('#yotpo_stars_gradient_$id:float@c5')"></path>
+	</svg><svg aria-hidden="true" focusable="false" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg" class="star-container yotpo-sr-star-half" width="15" height="15">
+	    <defs>
+		    <linearGradient id="yotpo_stars_gradient_$id:float@c6">
+		        <stop offset="51%" stop-color="rgba(231,114,27,1)"></stop>
+		        <stop stop-opacity="1" offset="51%" stop-color="#FFFFFF"></stop>
+			</linearGradient>
+		</defs>
+		<path stroke="rgba(231,114,27,1)" fill="url('#yotpo_stars_gradient_$id:float@c6')"></path>
+	</svg>
+</span>
+        <!--v-if-->
+    </span>
+    <!--v-if-->
+    
+        <span class="yotpo-sr-bottom-line-right-panel">
+        <span class="yotpo-sr-bottom-line-text yotpo-sr-bottom-line-text--right-panel">detail label</span>
+        </span>
+    
+    <span class="sr-only">content value Sample text item</span>
+    <!--v-if-->
+</button>
+        
+            <!--v-if-->
+
+            <!-- Entry point to the Shopper Assistant, which lives in the main
+                 widget further down the page. Shown only once that panel is known
+                 to be on the page -- see shopperAssistant.service for why that is
+                 watched rather than signalled. -->
+            <!--v-if-->
+        </div>
+        <!--v-if-->
+        <!--v-if-->
+        
+        <!--v-if-->
+
+        <!--v-if-->
+    </div>
+</div></div></div></div></div></div></div></div></div></product-sticky></product-info></div><div id="shopify-section-$id:tpl@t1__related" class="shopify-section"><related-products class="related__wrapper color-scheme-1" id="RelatedProducts--$id:tpl@t1__related" data-section-id="$id:tpl@t1__related" data-section-type="related"><tabs-component class="tabs-wrapper related__products section-padding"><div class="tabs__head aos-animate" data-aos="hero" data-aos-anchor="#RelatedProducts--$id:tpl@t1__related" data-aos-order="1"><div class="grid__heading-holder"><native-scrollbar class="grid__heading-actions"><ul class="tabs text-center" role="tablist" data-scrollbar="" data-scrollbar-slider=""><li role="presentation"><button type="button" class="tab-link tab-link-0 current" data-tab="0" role="tab" aria-selected="true" tabindex="0" id="$id:tabsx@c66-tab-0" aria-controls="$id:tabsx@c66-panel-0" data-ssl-case="tab-0">
+  <span>label option</span>
+</button>
+</li><li role="presentation" class="hidden" data-recently-viewed-wrapper=""><button type="button" class="tab-link tab-link-1 tab-link__recent hidden" data-tab="1" role="tab" aria-selected="false" tabindex="-1" id="$id:tabsx@c66-tab-1" aria-controls="$id:tabsx@c66-panel-1" data-ssl-case="tab-1">
+  <span>Sample text</span>
+</button>
+</li></ul></native-scrollbar></div></div></tabs-component></related-products></div></main></div></body>
+</html>

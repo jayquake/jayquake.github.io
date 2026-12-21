@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Stable Selectors Lab · Real-world pages</title>
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<nav aria-label="Lab pages"><a href="index.html">Lab hub</a></nav>
+<main>
+<h1>Real-world pages</h1>
+<p class="lab-note">Built from DOM captured on live sites (the sites named in the tickets); text, names, prices and images are replaced.</p>
+<ul>
+<li><a href="rw-styled-breadcrumbs.html">styled-components breadcrumbs</a>: AC-3022: a Next.js listing built with styled-components v5. Phase 1 is the breadcrumb nav before support's advice (no id); phase 2 is today's live markup, which has id="breadcrumb-navigation".</li>
+<li><a href="rw-listing-links.html">listing cards</a>: AC-4173: product cards on a styled-components listing, told apart only by the link target.</li>
+<li><a href="rw-shopify-theme.html">Shopify theme product page</a>: AC-3319: a Shopify theme product page; the breadcrumb list and the product form under template-scoped section ids.</li>
+<li><a href="rw-tailwind-marker.html">Tailwind and our own marker</a>: AC-3246 / AC-2376: a Tailwind site (now built with Astro) where a selector the customer could not find carried our own .aflw-star marker.</li>
+<li><a href="rw-product-grid.html">Shopify collection grid</a>: AC-4173: a Shopify collection; each card is product-item--&lt;template section&gt;-&lt;product id&gt;.</li>
+<li><a href="rw-shopify-pdp.html">Shopify product page</a>: AC-4173: a Shopify product page with jQuery UI style tabs (tabs-&lt;random&gt;) and a Yotpo star summary.</li>
+<li><a href="rw-reviews-yotpo.html">Yotpo reviews widget</a>: AC-4173 / AC-3022: Yotpo's current reviews widget (a Vue app): positional card ids, Date.now() label ids and Math.random() star gradient ids.</li>
+<li><a href="rw-reviews-okendo.html">Okendo reviews widget</a>: AC-4173: Okendo's reviews widget: per-render panel and tooltip ids, and the review's own UUID on its vote counters.</li>
+<li><a href="rw-webflow.html">Webflow site</a>: AC-4173: a Webflow site: runtime classes on &lt;html&gt; (w-mod-*, font loader wf-active/wf-inactive) and Date.now() ids in the nav.</li>
+</ul>
+</main>
+</body>
+</html>

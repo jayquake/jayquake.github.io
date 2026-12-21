@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="lab-page" content="frozen">
+<title>Stable Selectors Lab · Frozen</title>
+<link rel="stylesheet" href="lab.css">
+<script src="boot.js"></script>
+</head>
+<body>
+<nav aria-label="Lab pages"><a href="index.html">Lab hub</a></nav>
+<main class="$h:Layout_main">
+<h1>Frozen (control)</h1>
+<p class="lab-note">Same elements as Continuity, but config freezes every category: the legacy selector equals the previous scan.</p>
+<section class="$h:Header_bar $st:is-sticky">
+  <button class="icon-btn $h:Cart_btn $st:active" data-testid="cart-button" data-ssl-case="testid-self" id="$id:react"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.6L5.2 14A2 2 0 0 0 7 17h12v-2H7.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5H5.2L4.3 2z"/></svg></button>
+</section>
+<section id="newsletter" class="$sc">
+  <div class="$h:Newsletter_row" data-render-id="$rand"><a class="$em:link" href="#subscribe" data-ssl-case="id-ancestor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.6L5.2 14A2 2 0 0 0 7 17h12v-2H7.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5H5.2L4.3 2z"/></svg></a></div>
+</section>
+<section data-qa="promo" class="$h:Promo_box">
+  <div class="$sc" data-ssl-wrap><button class="icon-btn $h:Promo_cta" data-ssl-case="qa-ancestor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.6L5.2 14A2 2 0 0 0 7 17h12v-2H7.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5H5.2L4.3 2z"/></svg></button></div>
+</section>
+<section class="$h:Social_row">
+  <button class="icon-btn $st:on|off" data-cy="share-post" data-ssl-case="cy-self"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.6L5.2 14A2 2 0 0 0 7 17h12v-2H7.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5H5.2L4.3 2z"/></svg></button>
+  <button class="icon-btn $h:Like" data-test="like-post" data-ssl-case="test-self"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.6L5.2 14A2 2 0 0 0 7 17h12v-2H7.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5H5.2L4.3 2z"/></svg></button>
+  <button class="icon-btn $h:Save" data-test-id="save-post" data-ssl-case="test-id-self"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.6L5.2 14A2 2 0 0 0 7 17h12v-2H7.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5H5.2L4.3 2z"/></svg></button>
+</section>
+<aside class="sidebar $h:Sidebar_root">
+  <div class="$h:Sidebar_inner" data-ssl-wrap><button class="icon-btn $h:Sidebar_btn" data-ssl-case="class-landmark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.6L5.2 14A2 2 0 0 0 7 17h12v-2H7.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5H5.2L4.3 2z"/></svg></button></div>
+</aside>
+<section class="$h:Hero_media">
+  <img src="img/hero-media.svg" width="320" height="240" id="$id:uuid" class="$h:Hero_img" data-ssl-case="unique-tag-img">
+</section>
+<form class="$h:Search_form" data-hydration-key="$rand">
+  <input type="search" class="$em:input" id="$id:mui" data-ssl-case="unique-tag-input">
+</form>
+</main>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stable Selectors Lab</title>
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<main>
+<h1>Stable Selectors Lab</h1>
+<p>Each page below changes its generated classes, ids and attributes on every load, while stable hooks stay put. Scan, rescan, and accessFlow should keep each issue on its element. The scanner starts here and follows every link.</p>
+<nav aria-label="Lab pages">
+<ul>
+<li><a href="continuity.html">Continuity</a>: one failing element per stable strategy</li>
+<li><a href="frozen.html">Frozen</a>: the same page with nothing changing (control group)</li>
+<li><a href="orphans.html">Orphans</a>: no stable hook, expected to churn</li>
+<li><a href="uniqueness.html">Uniqueness</a>: duplicate hooks give no stable value</li>
+<li><a href="twins.html">Twins</a>: swapped test ids (ambiguous match)</li>
+<li><a href="lifecycle.html">Lifecycle</a>: dismissed, resolved and reopened issues across a rescan</li>
+<li><a href="site-attr.html">Site attribute</a>: a hook accessFlow only knows from site settings</li>
+<li><a href="phases.html">Phases</a>: elements removed, added and renamed between scans</li>
+<li><a href="wrappers.html">Wrappers</a>: extra wrapper divs between anchor and element</li>
+<li><a href="device.html">Device</a>: a desktop-only element</li>
+<li><a href="frameworks.html">Frameworks</a>: Vue, Angular, Radix, Headless UI, MUI, Ember and React ids</li>
+<li><a href="categories.html">Categories</a>: one churn category per element</li>
+<li><a href="signals.html">Framework signals</a>: styled-components and Emotion classes without their style tags</li>
+</ul>
+<h2>Real-world pages (DOM captured from the ticket sites)</h2>
+<p>Built from DOM captured on the sites in the tickets; text, names, prices and images replaced: <a href="rw-index.html">real-world pages</a>.</p>
+</nav>
+</main>
+</body>
+</html>

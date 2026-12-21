@@ -1,0 +1,765 @@
+{
+  "_doc": "Contract for every failing element (data-ssl-case). stable: the value the builder should produce on every seed (null = none); an object gives it per builder label (fetch-builder.js), '*' for the rest. site: the site value (siteStableSelector, PR 1628) when the page's _meta siteAttributes are saved. known: issues in _known that make the current value differ; a case runs as an expected failure under every builder whose label is not in that issue's fixedIn. gap: a by-design coverage gap (_gaps), not a failure. churns: false = markup identical across seeds; legacyChurns: false = markup churns but the legacy selector does not. phases / device: where the element exists. ticket: the Jira ticket the pattern comes from. twinOf: an identical sibling of another case; both are reported, so they share a legacy selector and merge (the auditor folds them).",
+  "pages": {
+    "continuity": {
+      "testid-self": {
+        "stable": "[data-testid=\"cart-button\"]"
+      },
+      "id-ancestor": {
+        "stable": "#newsletter a",
+        "known": [
+          "F1-next-css-modules"
+        ]
+      },
+      "qa-ancestor": {
+        "stable": "[data-qa=\"promo\"] button",
+        "known": [
+          "F1-next-css-modules",
+          "F2-styled-second-class"
+        ]
+      },
+      "cy-self": {
+        "stable": "[data-cy=\"share-post\"]"
+      },
+      "test-self": {
+        "stable": "[data-test=\"like-post\"]"
+      },
+      "test-id-self": {
+        "stable": "[data-test-id=\"save-post\"]"
+      },
+      "class-landmark": {
+        "stable": "aside.sidebar button",
+        "known": [
+          "F1-next-css-modules"
+        ]
+      },
+      "unique-tag-img": {
+        "stable": "main img",
+        "known": [
+          "F1-next-css-modules"
+        ]
+      },
+      "unique-tag-input": {
+        "stable": "form input",
+        "known": [
+          "F1-next-css-modules"
+        ]
+      }
+    },
+    "frozen": {
+      "testid-self": {
+        "stable": "[data-testid=\"cart-button\"]",
+        "churns": false
+      },
+      "id-ancestor": {
+        "stable": "#newsletter a",
+        "churns": false
+      },
+      "qa-ancestor": {
+        "stable": "[data-qa=\"promo\"] button",
+        "churns": false
+      },
+      "cy-self": {
+        "stable": "[data-cy=\"share-post\"]",
+        "churns": false
+      },
+      "test-self": {
+        "stable": "[data-test=\"like-post\"]",
+        "churns": false
+      },
+      "test-id-self": {
+        "stable": "[data-test-id=\"save-post\"]",
+        "churns": false
+      },
+      "class-landmark": {
+        "stable": "aside.sidebar button",
+        "churns": false
+      },
+      "unique-tag-img": {
+        "stable": "main img",
+        "churns": false,
+        "known": [
+          "F1-next-css-modules"
+        ]
+      },
+      "unique-tag-input": {
+        "stable": "form input",
+        "churns": false
+      }
+    },
+    "orphans": {
+      "orphan-button-1": {
+        "stable": null,
+        "known": [
+          "F1-next-css-modules"
+        ]
+      },
+      "orphan-button-2": {
+        "stable": null,
+        "known": [
+          "F1-next-css-modules"
+        ]
+      },
+      "orphan-link": {
+        "stable": null
+      },
+      "orphan-input-1": {
+        "stable": null
+      },
+      "orphan-input-2": {
+        "stable": null
+      }
+    },
+    "uniqueness": {
+      "dup-id-1": {
+        "stable": null,
+        "known": [
+          "F1-next-css-modules"
+        ]
+      },
+      "dup-id-2": {
+        "stable": null,
+        "known": [
+          "F1-next-css-modules"
+        ]
+      },
+      "dup-qa-1": {
+        "stable": null
+      },
+      "dup-qa-2": {
+        "stable": null
+      },
+      "hash-only-1": {
+        "stable": null,
+        "known": [
+          "F1-next-css-modules"
+        ]
+      },
+      "hash-only-2": {
+        "stable": null,
+        "known": [
+          "F1-next-css-modules"
+        ]
+      },
+      "anchored-left": {
+        "stable": "#compare-left button"
+      },
+      "anchored-right": {
+        "stable": "#compare-right button"
+      },
+      "card-anchored": {
+        "stable": "[data-testid=\"product-card-1042\"] button",
+        "known": [
+          "F1-next-css-modules"
+        ]
+      },
+      "card-unanchored": {
+        "stable": null,
+        "known": [
+          "F1-next-css-modules"
+        ]
+      }
+    },
+    "twins": {
+      "twin-a": {
+        "stable": "[data-testid=\"twin-a\"]",
+        "fixedSeed": true
+      },
+      "twin-b": {
+        "stable": "[data-testid=\"twin-b\"]",
+        "fixedSeed": true
+      }
+    },
+    "lifecycle": {
+      "dismiss": {
+        "stable": "[data-testid=\"dismiss-me\"]"
+      },
+      "resolve": {
+        "stable": "[data-testid=\"resolve-me\"]"
+      },
+      "open": {
+        "stable": "[data-testid=\"leave-open\"]"
+      },
+      "reopen": {
+        "stable": "[data-testid=\"reopen-me\"]"
+      },
+      "remediation": {
+        "stable": "[data-testid=\"remediated-img\"]"
+      }
+    },
+    "site-attr": {
+      "hook-self": {
+        "stable": null,
+        "known": [
+          "F1-next-css-modules"
+        ],
+        "site": {
+          "*": null,
+          "pr1628": "[data-hook=\"toolbar-print\"]"
+        }
+      },
+      "hook-ancestor": {
+        "stable": "main a",
+        "known": [
+          "F1-next-css-modules",
+          "F2-styled-second-class"
+        ],
+        "site": {
+          "*": null,
+          "pr1628": "[data-hook=\"toolbar-share\"] a"
+        }
+      },
+      "unrecognized-test-id": {
+        "stable": null,
+        "known": [
+          "F1-next-css-modules"
+        ],
+        "site": null
+      }
+    },
+    "phases": {
+      "stays": {
+        "stable": "[data-testid=\"stays\"]",
+        "phases": [
+          1,
+          2
+        ]
+      },
+      "removed": {
+        "stable": "[data-testid=\"removed-in-2\"]",
+        "phases": [
+          1
+        ]
+      },
+      "added": {
+        "stable": "[data-testid=\"added-in-2\"]",
+        "phases": [
+          2
+        ]
+      },
+      "drift-before": {
+        "stable": "[data-testid=\"checkout-v1\"]",
+        "phases": [
+          1
+        ]
+      },
+      "drift-after": {
+        "stable": "[data-testid=\"checkout-v2\"]",
+        "phases": [
+          2
+        ]
+      },
+      "fixed-before": {
+        "stable": "[data-testid=\"fixed-in-2\"]",
+        "phases": [
+          1
+        ]
+      },
+      "fixed-after": {
+        "stable": "[data-testid=\"fixed-in-2\"]",
+        "phases": [
+          2
+        ],
+        "passes": true
+      }
+    },
+    "wrappers": {
+      "wrap-under-testid": {
+        "stable": "[data-testid=\"wrap-testid\"] button",
+        "known": [
+          "F1-next-css-modules"
+        ]
+      },
+      "wrap-under-id": {
+        "stable": "#wrap-id a",
+        "known": [
+          "F1-next-css-modules"
+        ]
+      },
+      "wrap-under-nav": {
+        "stable": "nav.sub-nav a",
+        "known": [
+          "F1-next-css-modules"
+        ]
+      },
+      "wrap-under-class": {
+        "stable": "section.promo-zone button",
+        "known": [
+          "F1-next-css-modules"
+        ]
+      }
+    },
+    "device": {
+      "desktop-only": {
+        "stable": "[data-testid=\"desktop-only\"]",
+        "device": "desktop",
+        "fixedSeed": true
+      },
+      "both-devices": {
+        "stable": "[data-testid=\"both-devices\"]",
+        "fixedSeed": true
+      }
+    },
+    "frameworks": {
+      "vue-cy": {
+        "stable": "[data-cy=\"like-post-7\"]"
+      },
+      "vue-none": {
+        "stable": null
+      },
+      "ng-radix-anchored": {
+        "stable": "[data-test-id=\"user-menu\"] button"
+      },
+      "headless-none": {
+        "stable": null
+      },
+      "ember-none": {
+        "stable": null
+      },
+      "react-id-input": {
+        "stable": null
+      }
+    },
+    "categories": {
+      "cat-hash": {
+        "stable": "[data-testid=\"cat-hash\"]",
+        "category": "hash"
+      },
+      "cat-state": {
+        "stable": "[data-testid=\"cat-state\"]",
+        "category": "state"
+      },
+      "cat-ids": {
+        "stable": "[data-testid=\"cat-ids\"]",
+        "category": "ids"
+      },
+      "cat-attrs": {
+        "stable": "[data-testid=\"cat-attrs\"]",
+        "category": "attrs"
+      },
+      "cat-vue": {
+        "stable": "[data-testid=\"cat-vue\"]",
+        "category": "vue"
+      },
+      "cat-angular": {
+        "stable": "[data-testid=\"cat-angular\"]",
+        "category": "angular",
+        "legacyChurns": false
+      },
+      "cat-wrap": {
+        "stable": "[data-testid=\"cat-wrap-anchor\"] button",
+        "category": "wrap",
+        "known": [
+          "F1-next-css-modules"
+        ]
+      }
+    },
+    "signals": {
+      "styled-anchor": {
+        "stable": "main a",
+        "known": [
+          "F2-styled-second-class",
+          "L1-no-style-signal"
+        ]
+      },
+      "emotion-anchor": {
+        "stable": "button.icon-btn"
+      },
+      "styled-self": {
+        "stable": null,
+        "known": [
+          "F2-styled-second-class",
+          "L1-no-style-signal"
+        ]
+      }
+    },
+    "rw-styled-breadcrumbs": {
+      "breadcrumbs-before-id": {
+        "stable": "#plp-content nav",
+        "phases": [
+          1
+        ],
+        "known": [
+          "F2-styled-second-class"
+        ],
+        "ticket": "AC-3022",
+        "note": "Before support's fix: the nav has only styled classes; #plp-content is the nearest real anchor."
+      },
+      "breadcrumb-home-link-before": {
+        "stable": {
+          "*": null,
+          "pr1675": "a:is([href=\"/\"],[href^=\"/?\"],[href^=\"/#\"])"
+        },
+        "phases": [
+          1
+        ],
+        "known": [
+          "F2-styled-second-class"
+        ]
+      },
+      "breadcrumb-current-link-before": {
+        "stable": {
+          "*": null,
+          "pr1675": "a:is([href=\"/collections/item-1\"],[href^=\"/collections/item-1?\"],[href^=\"/collections/item-1#\"])"
+        },
+        "phases": [
+          1
+        ],
+        "known": [
+          "F2-styled-second-class"
+        ],
+        "note": "The live href carries utm_source/utm_medium; the link value must ignore them."
+      },
+      "breadcrumbs-after-id": {
+        "stable": "nav#breadcrumb-navigation",
+        "phases": [
+          2
+        ],
+        "ticket": "AC-3022",
+        "note": "Today's live markup: support's advice worked; stable on every load."
+      },
+      "breadcrumb-home-link": {
+        "stable": {
+          "*": null,
+          "pr1675": "a:is([href=\"/\"],[href^=\"/?\"],[href^=\"/#\"])"
+        },
+        "phases": [
+          2
+        ],
+        "known": [
+          "F2-styled-second-class"
+        ]
+      },
+      "breadcrumb-current-link": {
+        "stable": {
+          "*": null,
+          "pr1675": "a:is([href=\"/collections/item-1\"],[href^=\"/collections/item-1?\"],[href^=\"/collections/item-1#\"])"
+        },
+        "phases": [
+          2
+        ],
+        "known": [
+          "F2-styled-second-class"
+        ]
+      },
+      "filter-button-1": {
+        "stable": null,
+        "phases": [
+          1,
+          2
+        ],
+        "known": [
+          "F2-styled-second-class"
+        ]
+      },
+      "filter-image-1": {
+        "stable": null,
+        "phases": [
+          1,
+          2
+        ],
+        "known": [
+          "F2-styled-second-class"
+        ]
+      },
+      "filter-image-2": {
+        "stable": null,
+        "phases": [
+          1,
+          2
+        ],
+        "known": [
+          "F2-styled-second-class"
+        ]
+      }
+    },
+    "rw-listing-links": {
+      "card-1-link": {
+        "stable": {
+          "*": null,
+          "pr1675": "a:is([href=\"/products/item-1\"],[href^=\"/products/item-1?\"],[href^=\"/products/item-1#\"])"
+        },
+        "known": [
+          "F2-styled-second-class"
+        ],
+        "ticket": "AC-4173"
+      },
+      "card-1-image": {
+        "stable": null,
+        "known": [
+          "F2-styled-second-class"
+        ],
+        "gap": "G3-record-link-scope"
+      },
+      "card-2-link": {
+        "stable": {
+          "*": null,
+          "pr1675": "a:is([href=\"/products/item-2\"],[href^=\"/products/item-2?\"],[href^=\"/products/item-2#\"])"
+        },
+        "known": [
+          "F2-styled-second-class"
+        ]
+      },
+      "card-2-image": {
+        "stable": null,
+        "known": [
+          "F2-styled-second-class"
+        ],
+        "gap": "G3-record-link-scope"
+      },
+      "card-3-image": {
+        "stable": null,
+        "known": [
+          "F2-styled-second-class"
+        ],
+        "gap": "G3-record-link-scope"
+      }
+    },
+    "rw-shopify-theme": {
+      "breadcrumbs-list": {
+        "stable": "ul.breadcrumbs__items",
+        "ticket": "AC-3319"
+      },
+      "breadcrumbs-home": {
+        "stable": "a.breadcrumbs__title"
+      },
+      "breadcrumbs-current": {
+        "stable": "span.breadcrumbs__title",
+        "ticket": "AC-3319"
+      },
+      "breadcrumbs-separator-icon": {
+        "stable": "span.breadcrumbs__separator svg"
+      },
+      "size-option-1": {
+        "stable": null,
+        "gap": "G1-identical-siblings"
+      },
+      "size-chart-link": {
+        "stable": "span.ks-chart-modal-link"
+      },
+      "fit-review-link": {
+        "stable": "a.product-form__fit-review-value"
+      },
+      "size-option-2": {
+        "stable": null,
+        "gap": "G1-identical-siblings",
+        "twinOf": "size-option-1"
+      }
+    },
+    "rw-tailwind-marker": {
+      "developers-title": {
+        "stable": "h2#s2-title",
+        "legacyChurns": false,
+        "ticket": "AC-3246"
+      },
+      "developers-svg": {
+        "stable": null
+      },
+      "getting-started-svg": {
+        "stable": "svg.dropdown__chevron",
+        "legacyChurns": false,
+        "ticket": "AC-3246",
+        "note": "Carries our .aflw-star marker at runtime: the value must not use it."
+      },
+      "getting-started-svg-2": {
+        "stable": null
+      }
+    },
+    "rw-product-grid": {
+      "tile-1-link": {
+        "stable": "[id^=\"product-item--\"][id$=\"__main-8368198221995\"] div.double__image.product-item__image a",
+        "ticket": "AC-4173",
+        "note": "Split around the template id (which changes on theme publish) to keep the product id."
+      },
+      "tile-1-image": {
+        "stable": "[id^=\"product-item--\"][id$=\"__main-8368198221995\"] > div.double__image.product-item__image > a.product-link > div.product-item__bg > figure.image-wrapper.image-wrapper--cover.lazy-image.lazy-image--backfill > img",
+        "note": "lazy-image--backfill is set by the theme once the image loads: a scan that runs before that would get another value."
+      },
+      "tile-1-quick-add": {
+        "stable": "[id^=\"product-item--\"][id$=\"__main-8368198221995\"] button"
+      },
+      "tile-2-image": {
+        "stable": "[id^=\"product-item--\"][id$=\"__main-9176499912875\"] > div.double__image.product-item__image > a.product-link > div.product-item__bg > figure.image-wrapper.image-wrapper--cover.lazy-image.lazy-image--backfill > img"
+      },
+      "tile-2-quick-add": {
+        "stable": "[id^=\"product-item--\"][id$=\"__main-9176499912875\"] button"
+      },
+      "tile-3-quick-add": {
+        "stable": "[id^=\"product-item--\"][id$=\"__main-8875208769707\"] button"
+      }
+    },
+    "rw-shopify-pdp": {
+      "product-submit": {
+        "stable": "button[id^=\"ProductSubmitButton-\"][id$=\"__main\"]",
+        "ticket": "AC-3319"
+      },
+      "quantity-minus": {
+        "stable": "button.quantity__minus"
+      },
+      "quantity-plus": {
+        "stable": "button.quantity__plus"
+      },
+      "star-summary": {
+        "stable": "button.yotpo-sr-bottom-line-button",
+        "legacyChurns": false
+      },
+      "tab-0": {
+        "stable": "button.tab-link-0",
+        "ticket": "AC-4173",
+        "note": "The tab ids are jQuery UI random (tabs-6spud9); the builder correctly avoids them."
+      },
+      "tab-1": {
+        "stable": "button.tab-link-1"
+      }
+    },
+    "rw-reviews-yotpo": {
+      "write-review": {
+        "stable": "button#yotpo-main-widget-btn",
+        "ticket": "AC-4173"
+      },
+      "review-1-card": {
+        "stable": "div#yotpo-review-card-0",
+        "known": [
+          "R1-positional-ids"
+        ]
+      },
+      "review-1-stars": {
+        "stable": "#yotpo-review-card-0 div.yotpo-star-rating",
+        "known": [
+          "R1-positional-ids"
+        ]
+      },
+      "review-1-read-more": {
+        "stable": "button.yotpo-read-more"
+      },
+      "review-1-votes": {
+        "stable": "#yotpo-review-card-0 div.yotpo-review-votes-wrapper",
+        "known": [
+          "R1-positional-ids"
+        ]
+      },
+      "review-2-stars": {
+        "stable": "#yotpo-review-card-1 div.yotpo-star-rating",
+        "known": [
+          "R1-positional-ids"
+        ]
+      },
+      "review-2-votes": {
+        "stable": "#yotpo-review-card-1 div.yotpo-review-votes-wrapper",
+        "known": [
+          "R1-positional-ids"
+        ]
+      }
+    },
+    "rw-reviews-okendo": {
+      "filter-toggle": {
+        "stable": "button#filter-toggle",
+        "ticket": "AC-4173"
+      },
+      "keywords-list": {
+        "stable": "ul.oke-reviewsKeywords-list",
+        "legacyChurns": false,
+        "note": "Its id (oke-reviewsKeywords-heading-<n>) is new on every render; the builder avoids it."
+      },
+      "star-filter-5": {
+        "stable": "div.oke-is-clickable",
+        "legacyChurns": false,
+        "groups": true
+      },
+      "review-1-read-more": {
+        "stable": "button.oke-readMore",
+        "legacyChurns": false,
+        "groups": true
+      },
+      "review-1-helpful-yes": {
+        "stable": null,
+        "legacyChurns": false,
+        "gap": "G2-record-id-on-descendant"
+      },
+      "review-1-helpful-no": {
+        "stable": "button.oke-helpful-vote-button--negative",
+        "legacyChurns": false,
+        "groups": true
+      },
+      "review-2-helpful-yes": {
+        "stable": null,
+        "legacyChurns": false,
+        "gap": "G2-record-id-on-descendant",
+        "twinOf": "review-1-helpful-yes"
+      }
+    },
+    "rw-webflow": {
+      "html-root": {
+        "stable": "html",
+        "legacyChurns": false,
+        "known": [
+          "F4-runtime-init-classes"
+        ],
+        "ticket": "AC-4173"
+      },
+      "skip-link": {
+        "stable": "a#skip-link",
+        "legacyChurns": false,
+        "churns": false
+      },
+      "nav-brand": {
+        "stable": "a.nav-logo_link",
+        "legacyChurns": false,
+        "churns": false
+      },
+      "nav-menu-button": {
+        "stable": "div.nav-menu_btn",
+        "legacyChurns": false,
+        "churns": false
+      },
+      "persona-toggle": {
+        "stable": "#dropdown_content_0 > div.nav-dropdown_footer > div.container > div.row.row-align-center.row-justify-between > div.col.col-shrink > div.row.row-align-center.row-gap-sm > div.col.col-shrink > div.persona-select_component > div.nav-setting_dropdown.w-dropdown > div",
+        "note": "Its own id is persona-toggle-<Date.now()>; the builder falls back to a long but stable chain."
+      },
+      "persona-option-1": {
+        "stable": null
+      }
+    }
+  },
+  "_known": {
+    "F1-next-css-modules": {
+      "fixedIn": [],
+      "what": "Next.js / CRA CSS Modules classes ([name]_[local]__[base64:5], e.g. Home_main__nLjiQ) pass the hash filter about 1 in 4 times (GENERATED_CLASS only knows Vite's _Name_xxxxx), so a hashed class becomes a marker and the stable value changes on the next build. Because the element's own compound is tried before an anchor, it can also displace a good test-id anchor."
+    },
+    "F2-styled-second-class": {
+      "fixedIn": [],
+      "what": "styled-components' second class (6 letters, e.g. kZaXyq) passes the hash filter about 1 in 5 times, with or without <style data-styled>; the comment in isPresetClass says the hash heuristic always catches it. Seen on real styled-components markup (AC-3022). It also pre-empts the record pass in PR 1675, which only runs when nothing else fits. On the real styled-components listing (AC-3022/AC-4173) it breaks the breadcrumbs, filters and every card: values change on most loads."
+    },
+    "L1-no-style-signal": {
+      "fixedIn": [],
+      "what": "Documented limitation: without <style data-styled> / <style data-emotion> the sc-* / css-* classes are not filtered."
+    },
+    "F3-letters-only-ids": {
+      "fixedIn": [],
+      "what": "Random letters-only ids (jQuery UI tabs-xkqwbe) read as words, so values built on them change every load. AC-4173 measured 3,329 such stored values on one site; its evidence-over-time part is the planned fix. Seen on real markup too (a Shopify theme's tabs-6spud9): with one digit, some random ids still pass the hash check, so the tab buttons' value churns on some loads."
+    },
+    "F4-runtime-init-classes": {
+      "fixedIn": [
+        "pr1675"
+      ],
+      "what": "Webflow adds w-mod-js / w-mod-ix / w-mod-touch to <html> at runtime, so html.w-mod-* values drift. Fixed in PR 1675 (AC-4173 #4)."
+    },
+    "R1-positional-ids": {
+      "fixedIn": [],
+      "what": "Yotpo numbers its review cards by position (yotpo-review-card-0, -1...). The value is the same on every load, so it passes here, but when a new review is posted card-0 is a different review and the issue silently follows it. Needs a reorder rescan to show; values passing on reloads is expected.",
+      "scope": "rescan"
+    }
+  },
+  "_meta": {
+    "site-attr": {
+      "siteAttributes": [
+        "data-hook"
+      ]
+    }
+  },
+  "_gaps": {
+    "G1-identical-siblings": "By design the builder uses no attributes but test attributes, so identical siblings (size options, Dawn quantity buttons on some themes) merge to null and keep churning through the legacy selector.",
+    "G2-record-id-on-descendant": "Okendo today puts the review's UUID only on a child (oke-helpful-vote-counter-positive-<uuid>); the review item has no id, so PR 1675's Okendo record id can't scope the vote button and the twins merge to null.",
+    "G3-record-link-scope": "PR 1675 scopes by a link target only for the link itself: images inside a product card link get no record scope."
+  }
+}

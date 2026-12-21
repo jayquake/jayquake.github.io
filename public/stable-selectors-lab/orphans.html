@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="lab-page" content="orphans">
+<title>Stable Selectors Lab · Orphans</title>
+<link rel="stylesheet" href="lab.css">
+<script src="boot.js"></script>
+</head>
+<body>
+<nav aria-label="Lab pages"><a href="index.html">Lab hub</a></nav>
+<main class="$h:Layout_main">
+<h1>Orphans</h1>
+<p class="lab-note">No id or test attribute on the element or any ancestor, and its tag is not unique. The builder must return null: the old issue churns and a new one is created (expected, documented limitation).</p>
+<div class="$h:Grid">
+  <div class="card $h:Card_root" data-key="$rand"><button class="icon-btn $h:Card_btn" data-ssl-case="orphan-button-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.6L5.2 14A2 2 0 0 0 7 17h12v-2H7.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5H5.2L4.3 2z"/></svg></button></div>
+  <div class="card $h:Card_root" data-key="$rand"><button class="icon-btn $h:Card_btn" data-ssl-case="orphan-button-2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.6L5.2 14A2 2 0 0 0 7 17h12v-2H7.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5H5.2L4.3 2z"/></svg></button></div>
+  <div class="card $h:Card_root"><a href="#more-$rand" class="$em:more" data-ssl-case="orphan-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.6L5.2 14A2 2 0 0 0 7 17h12v-2H7.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5H5.2L4.3 2z"/></svg></a><a href="#ok">Read more</a></div>
+</div>
+<div class="$h:Inputs"><input type="text" id="$id:react" data-ssl-case="orphan-input-1"><input type="text" id="$id:react" data-ssl-case="orphan-input-2"></div>
+</main>
+</body>
+</html>
