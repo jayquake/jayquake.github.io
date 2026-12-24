@@ -12,35 +12,35 @@
 <body>
 <nav aria-label="Lab pages"><a href="index.html">Lab hub</a></nav>
 <header class="lab-header"><h1>AC-4173 record markers</h1>
-<p class="lab-note">One section per AC-4173 change. Every case is an empty link or button, so it raises an issue. Phase 1 is scan 1; phase 2 (config.js) reorders every list and adds a new item on top, the way a merchandising change or a new review does. Record values must follow their element. Volatile tokens (timestamps, random ids, utm) change on every load.</p></header>
+<p class="lab-note">One section per AC-4173 change. Every case is an empty link (Empty-Links), so it raises an issue; the record marker is on its parent. Phase 1 is scan 1; phase 2 (config.js) reorders every list and adds a new item on top, the way a merchandising change or a new review does. Record values must follow their element. Volatile tokens (timestamps, random ids, utm) change on every load.</p></header>
 <main>
 
 <section class="lab-section" aria-labelledby="h-shopify"><h2 id="h-shopify">1. Shopify product-item id</h2>
 <p class="lab-note">Expected: a record value with the product id, the same in both phases.</p>
 <div class="grid">
-  <div data-ssl-phase="2" id="product-item--$id:tpl@sec__main-7012345601" class="product-item"><button class="quick-add" data-ssl-case="shopify-new"></button></div>
-  <div data-ssl-phase="2" id="product-item--$id:tpl@sec__main-7012345603" class="product-item"><button class="quick-add" data-ssl-case="shopify-c"></button></div>
-  <div id="product-item--$id:tpl@sec__main-7012345678" class="product-item"><button class="quick-add" data-ssl-case="shopify-a"></button></div>
-  <div id="product-item--$id:tpl@sec__main-7012345679" class="product-item"><button class="quick-add" data-ssl-case="shopify-b"></button></div>
-  <div data-ssl-phase="1" id="product-item--$id:tpl@sec__main-7012345603" class="product-item"><button class="quick-add" data-ssl-case="shopify-c"></button></div>
+  <div data-ssl-phase="2" id="product-item--$id:tpl@sec__main-7012345601" class="product-item"><a href="#" class="quick-add" data-ssl-case="shopify-new"></a></div>
+  <div data-ssl-phase="2" id="product-item--$id:tpl@sec__main-7012345603" class="product-item"><a href="#" class="quick-add" data-ssl-case="shopify-c"></a></div>
+  <div id="product-item--$id:tpl@sec__main-7012345678" class="product-item"><a href="#" class="quick-add" data-ssl-case="shopify-a"></a></div>
+  <div id="product-item--$id:tpl@sec__main-7012345679" class="product-item"><a href="#" class="quick-add" data-ssl-case="shopify-b"></a></div>
+  <div data-ssl-phase="1" id="product-item--$id:tpl@sec__main-7012345603" class="product-item"><a href="#" class="quick-add" data-ssl-case="shopify-c"></a></div>
 </div></section>
 
 <section class="lab-section" aria-labelledby="h-pid"><h2 id="h-pid">2. data-product-id</h2>
 <p class="lab-note">Expected: [data-product-id="…"] in the value, the same in both phases.</p>
 <ul class="grid">
-  <li data-ssl-phase="2" data-product-id="8012345601"><button class="add-to-cart" data-ssl-case="pid-new"></button></li>
-  <li data-ssl-phase="2" data-product-id="8012345680"><button class="add-to-cart" data-ssl-case="pid-c"></button></li>
-  <li data-product-id="8012345678"><button class="add-to-cart" data-ssl-case="pid-a"></button></li>
-  <li data-product-id="8012345679"><button class="add-to-cart" data-ssl-case="pid-b"></button></li>
-  <li data-ssl-phase="1" data-product-id="8012345680"><button class="add-to-cart" data-ssl-case="pid-c"></button></li>
+  <li data-ssl-phase="2" data-product-id="8012345601"><a href="#" class="add-to-cart" data-ssl-case="pid-new"></a></li>
+  <li data-ssl-phase="2" data-product-id="8012345680"><a href="#" class="add-to-cart" data-ssl-case="pid-c"></a></li>
+  <li data-product-id="8012345678"><a href="#" class="add-to-cart" data-ssl-case="pid-a"></a></li>
+  <li data-product-id="8012345679"><a href="#" class="add-to-cart" data-ssl-case="pid-b"></a></li>
+  <li data-ssl-phase="1" data-product-id="8012345680"><a href="#" class="add-to-cart" data-ssl-case="pid-c"></a></li>
 </ul></section>
 
 <section class="lab-section" aria-labelledby="h-oke"><h2 id="h-oke">3. Okendo review UUID</h2>
 <p class="lab-note">Expected: #oke-review-&lt;uuid&gt; in the value; a new review on top in phase 2 doesn't move it.</p>
 <div class="oke-w-reviews-list">
-  <div data-ssl-phase="2" id="oke-review-5d0c1a2e-9b7f-4c33-8e21-0a6f4b9d7c10" class="oke-review"><button class="oke-helpful" data-ssl-case="oke-new"></button></div>
-  <div id="oke-review-3f2a9c41-6d8e-4b17-9a52-c4e0d7b81f26" class="oke-review"><button class="oke-helpful" data-ssl-case="oke-a"></button></div>
-  <div id="oke-review-a81b7e30-2c94-4f6d-b015-7e3d9c2a4b58" class="oke-review"><button class="oke-helpful" data-ssl-case="oke-b"></button></div>
+  <div data-ssl-phase="2" id="oke-review-5d0c1a2e-9b7f-4c33-8e21-0a6f4b9d7c10" class="oke-review"><a href="#" class="oke-helpful" data-ssl-case="oke-new"></a></div>
+  <div id="oke-review-3f2a9c41-6d8e-4b17-9a52-c4e0d7b81f26" class="oke-review"><a href="#" class="oke-helpful" data-ssl-case="oke-a"></a></div>
+  <div id="oke-review-a81b7e30-2c94-4f6d-b015-7e3d9c2a4b58" class="oke-review"><a href="#" class="oke-helpful" data-ssl-case="oke-b"></a></div>
 </div></section>
 
 <section class="lab-section" aria-labelledby="h-href"><h2 id="h-href">4. Link targets</h2>
@@ -61,19 +61,19 @@
   <li><a class="ts-link" id="$id:react" href="/p/$id:ts/a" data-ssl-case="ts-path-a"></a></li>
   <li><a class="ts-link" id="$id:react" href="/p/$id:ts/b" data-ssl-case="ts-path-b"></a></li>
 </ul>
-<div class="dd" id="yotpo-dropdown-$id:float"><button class="dd-toggle" data-ssl-case="float-id"></button></div>
-<div class="dd"><button class="dd-toggle" data-ssl-case="float-id-twin"></button></div>
-<div class="tabs"><button id="$id:tabs-tab-0" class="tab-link" data-ssl-case="tabs-letters-0"></button><button id="$id:tabs-tab-1" class="tab-link" data-ssl-case="tabs-letters-1"></button></div>
+<div class="dd" id="yotpo-dropdown-$id:float"><a href="#" class="dd-toggle" data-ssl-case="float-id"></a></div>
+<div class="dd"><a href="#" class="dd-toggle" data-ssl-case="float-id-twin"></a></div>
+<div class="tabs"><a href="#" id="$id:tabs-tab-0" class="tab-link" data-ssl-case="tabs-letters-0"></a><a href="#" id="$id:tabs-tab-1" class="tab-link" data-ssl-case="tabs-letters-1"></a></div>
 </section>
 
 <section class="lab-section" aria-labelledby="h-pos"><h2 id="h-pos">6. Positional ids (a reorder moves the value to another element)</h2>
 <p class="lab-note">Not in AC-4173. Phase 2 adds an item on top and renumbers: if review-card-1 keeps its value, the issue of review A moves to review B. data-review / data-name show which element an issue is on.</p>
 <div class="reviews">
-  <div data-ssl-phase="1" id="review-card-0" class="review" data-review="A"><button class="vote" data-review="A" data-ssl-case="pos-review-a"></button></div>
-  <div data-ssl-phase="1" id="review-card-1" class="review" data-review="B"><button class="vote" data-review="B" data-ssl-case="pos-review-b"></button></div>
-  <div data-ssl-phase="2" id="review-card-0" class="review" data-review="NEW"><button class="vote" data-review="NEW" data-ssl-case="pos-review-new"></button></div>
-  <div data-ssl-phase="2" id="review-card-1" class="review" data-review="A"><button class="vote" data-review="A" data-ssl-case="pos-review-a"></button></div>
-  <div data-ssl-phase="2" id="review-card-2" class="review" data-review="B"><button class="vote" data-review="B" data-ssl-case="pos-review-b"></button></div>
+  <div data-ssl-phase="1" id="review-card-0" class="review" data-review="A"><a href="#" class="vote" data-review="A" data-ssl-case="pos-review-a"></a></div>
+  <div data-ssl-phase="1" id="review-card-1" class="review" data-review="B"><a href="#" class="vote" data-review="B" data-ssl-case="pos-review-b"></a></div>
+  <div data-ssl-phase="2" id="review-card-0" class="review" data-review="NEW"><a href="#" class="vote" data-review="NEW" data-ssl-case="pos-review-new"></a></div>
+  <div data-ssl-phase="2" id="review-card-1" class="review" data-review="A"><a href="#" class="vote" data-review="A" data-ssl-case="pos-review-a"></a></div>
+  <div data-ssl-phase="2" id="review-card-2" class="review" data-review="B"><a href="#" class="vote" data-review="B" data-ssl-case="pos-review-b"></a></div>
 </div>
 <div class="v-selects">
   <div data-ssl-phase="2" class="v-select"><div id="vs1__combobox" role="combobox" tabindex="0" data-name="Title" data-ssl-case="pos-vs-new"></div></div>
@@ -84,8 +84,8 @@
 
 <section class="lab-section" aria-labelledby="h-state"><h2 id="h-state">7. Change #4: scroll-reveal and Webflow init classes</h2>
 <p class="lab-note">in-view is on some loads only; w-mod-js / w-mod-ix are on &lt;html&gt;. Expected: neither in any value.</p>
-<div class="reveal $st:in-view"><button class="reveal-cta" data-ssl-case="in-view"></button></div>
-<div class="reveal"><button class="reveal-cta" data-ssl-case="in-view-twin"></button></div>
+<div class="reveal $st:in-view"><a href="#" class="reveal-cta" data-ssl-case="in-view"></a></div>
+<div class="reveal"><a href="#" class="reveal-cta" data-ssl-case="in-view-twin"></a></div>
 </section>
 
 </main>
