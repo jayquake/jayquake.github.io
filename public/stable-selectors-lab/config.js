@@ -18,6 +18,8 @@ window.SSL_CONFIG = {
     twins: { seed: 'one', swap: false },
     // Removal / replacement: scan 1 phase 1; scan 2 phase 2.
     phases: { phase: 1 },
+    // AC-4173 record markers: scan 1 phase 1; scan 2 phase 2 (lists reordered, a new item on top).
+    records: { phase: 1 },
     // One category at a time; the spec rewrites `off` per scan.
     categories: { off: [] },
     // Device moves: one seed per 15 minutes so the desktop and mobile scans see the same values.
