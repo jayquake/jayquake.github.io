@@ -69,6 +69,10 @@ COPY --from=build /app/server/package.json ./server/package.json
 # Copy project configs (needed at runtime by ProjectManager)
 COPY --from=build /app/server/projects ./server/projects
 
+# Copy rule data read from disk at runtime by RuleController
+COPY --from=build /app/public/engine-rules.json ./public/engine-rules.json
+COPY --from=build /app/src/data/legacy-rules.json ./src/data/legacy-rules.json
+
 # Copy SDK tree (packages + tests) so tests can be executed from the cloud
 COPY --from=build /app/sdk ./sdk
 

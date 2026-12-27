@@ -1,15 +1,14 @@
 import { type Request, type Response } from 'express';
 import { existsSync, readdirSync, readFileSync } from 'fs';
 import { join } from 'path';
-import { createRequire } from 'module';
 
 import { DatabaseService } from '../../infrastructure/database/DatabaseService';
 import { PathUtils } from '../../infrastructure/utils/PathUtils';
 
-const requireFromCjs = createRequire(__filename);
+// Literal require() so esbuild inlines this into dist/server.js; src/ is not in the production image.
 const {
   loadCatalogFromDisk,
-} = requireFromCjs('../../../../src/lib/rulesCatalog/node.js') as {
+} = require('../../../../src/lib/rulesCatalog/node.js') as {
   loadCatalogFromDisk: (repoRoot?: string) => {
     rules: EngineRuleMetadata[];
     byId: Record<string, EngineRuleMetadata>;
