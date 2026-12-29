@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="lab-page" content="funnel-lab">
+<title>Stable Selectors Lab · Funnel / journey steps</title>
+<link rel="stylesheet" href="lab.css">
+<script src="boot.js"></script>
+</head>
+<body>
+<main>
+<h1>Funnel / journey stable selectors</h1>
+<p class="lab-note">A journey types into the search box and clicks Search, which reveals the results list. The results are empty links (Empty-Links) with the marker kinds the builder cares about. Tests that the funnel audit runs the Generate builder on post-interaction DOM and stores stable selectors (and siteStableSelector for the qa-id case). Saved site names include qa-id.</p>
+
+<label for="funnel-search">Search</label>
+<input id="funnel-search" type="text" placeholder="Search products">
+<button id="funnel-go" type="button">Search</button>
+
+<section id="funnel-results" hidden aria-labelledby="h-fresults">
+  <h2 id="h-fresults">Results (revealed after the journey's Search click)</h2>
+  <ul class="listing">
+    <li><a id="$id:react" href="/products/f-plain" data-ssl-case="f-empty"></a></li>
+    <li id="product-item--$id:tpl@sec__main-7033000001" class="product-item"><a class="product-link" id="$id:react" href="/products/f-rec" data-ssl-case="f-record"></a></li>
+    <li id="review-card-0" class="review"><a class="review-link" id="$id:react" href="/products/f-r0" data-ssl-case="f-counter-0"></a></li>
+    <li id="review-card-1" class="review"><a class="review-link" id="$id:react" href="/products/f-r1" data-ssl-case="f-counter-1"></a></li>
+    <li><a id="$id:react" href="/products/f-opt" aria-label="Previous result" data-ssl-case="f-aria-a"></a></li>
+    <li><a id="$id:react" href="/products/f-opt" aria-label="Next result" data-ssl-case="f-aria-b"></a></li>
+    <li><a id="$id:react" href="/products/f-site" qa-id="funnel-result" data-ssl-case="f-site"></a></li>
+  </ul>
+</section>
+
+<script>
+  document.getElementById('funnel-go').addEventListener('click', function () {
+    document.getElementById('funnel-results').hidden = false;
+  });
+</script>
+</main>
+</body>
+</html>
