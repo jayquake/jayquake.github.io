@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="lab-page" content="pptr-crash">
+<title>Stable Selectors Lab · Puppeteer crash probe</title>
+<link rel="stylesheet" href="lab.css">
+<!-- Make the auditor throw a uniquely-identifiable error during its DOM queries, to prove
+     a hostile page can crash a page's audit (data.exception) and to produce a findable
+     Cloud Logging entry. Contained: the throw only affects THIS page's audit; the scanner
+     catches it and moves on. The poison is installed when the scanner assigns
+     window.accessFlowData (just before getLoadAudits), so the page's own load is intact. -->
+<script>
+(function () {
+  var cap = null;
+  var MARK = "PPTR-PROBE-CRASH-9ZQ7";
+  function poison() {
+    try {
+      var boom = function () { throw new Error(MARK); };
+      Document.prototype.querySelectorAll = boom;
+      Document.prototype.querySelector = boom;
+      try { document.querySelectorAll = boom; } catch (e) {}
+      try { document.querySelector = boom; } catch (e) {}
+    } catch (e) {}
+  }
+  Object.defineProperty(window, "accessFlowData", {
+    configurable: true,
+    set: function (v) { cap = v; poison(); },
+    get: function () { return cap; }
+  });
+})();
+</script>
+<script src="boot.js"></script>
+</head>
+<body>
+<main>
+<h1>Puppeteer crash probe</h1>
+<p class="lab-note">On scan, once the scanner assigns <code>window.accessFlowData</code> the page replaces <code>document.querySelector(All)</code> with a function that throws <code>Error: PPTR-PROBE-CRASH-9ZQ7</code>. The auditor throws on its first query, the scanner stores that as the page's <code>exception</code> and logs it. Contained to this page.</p>
+<ul class="listing">
+  <li><a class="pptr-link" href="/products/pptr-crash" data-ssl-case="pptr-crash"></a></li>
+</ul>
+</main>
+</body>
+</html>

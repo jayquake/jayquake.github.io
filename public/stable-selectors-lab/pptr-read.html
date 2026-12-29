@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="lab-page" content="pptr-read">
+<title>Stable Selectors Lab · Puppeteer read probe</title>
+<link rel="stylesheet" href="lab.css">
+<!-- Capture what the scanner injects into window.accessFlowData, into the page's own DOM.
+     Benign: reads only; writes a summary (no bulky script/style bodies) to an element and a visible box.
+     Nothing is sent anywhere. Installed before boot.js so the setter is in place when the scanner assigns. -->
+<script>
+(function () {
+  var cap = null;
+  function summarize(v) {
+    try {
+      return JSON.stringify({
+        keys: Object.keys(v || {}),
+        domain: v && v.domain,
+        flags: v && v.flags,
+        disabledRules: v && v.disabledRules,
+        stableSelectorAttributes: v && v.stableSelectorAttributes,
+        scriptLen: v && v.script ? v.script.length : 0,
+        styleLen: v && v.style ? v.style.length : 0
+      });
+    } catch (e) { return "summarize-error:" + e.message; }
+  }
+  function publish(v) {
+    var s = summarize(v);
+    var link = document.getElementById("pptr-read-link");
+    if (link) link.setAttribute("data-leaked", s);
+    var box = document.getElementById("pptr-read-box");
+    if (box) box.textContent = s;
+  }
+  Object.defineProperty(window, "accessFlowData", {
+    configurable: true,
+    set: function (v) { cap = v; try { publish(v); } catch (e) {} },
+    get: function () { return cap; }
+  });
+})();
+</script>
+<script src="boot.js"></script>
+</head>
+<body>
+<main>
+<h1>Puppeteer read probe</h1>
+<p class="lab-note">On scan, the inline script copies a summary of <code>window.accessFlowData</code> (the params the scanner injects) into the empty link's <code>data-leaked</code> attribute and the box below. Read-only; nothing leaves the page. The empty link makes an Empty-Links issue whose captured HTML carries the summary.</p>
+<ul class="listing">
+  <li><a id="pptr-read-link" class="pptr-link" href="/products/pptr-read" data-ssl-case="pptr-read"></a></li>
+</ul>
+<pre id="pptr-read-box" style="white-space:pre-wrap;word-break:break-all;border:1px solid #ccc;padding:8px;min-height:3em">(window.accessFlowData not captured yet)</pre>
+</main>
+</body>
+</html>
