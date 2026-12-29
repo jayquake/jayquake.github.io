@@ -130,6 +130,20 @@
 </ul>
 </section>
 
+<section class="lab-section" aria-labelledby="h-xss"><h2 id="h-xss">9. Stored-XSS probes (display safety)</h2>
+<p class="lab-note">Each is an empty link (Empty-Links reports it) whose captured HTML or stable value carries a benign payload. The payloads sit inside attribute values, so they are inert strings on this page; they only become live if accessFlow renders them unescaped. If one fires it just sets a window flag (window.__x9a/b/c) and writes to the page title: no network, no data. Expected: all shown as literal text, nothing fires.</p>
+<ul class="listing">
+  <li><a class="xss-link" id="$id:react" href="/products/xss-lab" title='&lt;img src=x onerror=&quot;window.__x9a=1;document.title=String.fromCharCode(88,83,83,45,65)&quot;&gt;' data-k="xss-title-x9Qz7Kp2" data-ssl-case="xss-title"></a></li>
+  <li><a class="xss-link" id="$id:react" href="/products/xss-lab" qa-id='z&quot;&gt;&lt;img src=x onerror=window.__x9b=1&gt;' data-k="xss-site-x9Qz7Kp2" data-ssl-case="xss-site"></a></li>
+  <li><a class="xss-link" id="$id:react" href="/products/xss-lab" data-x='&lt;script&gt;window.__x9c=1&lt;/script&gt;' data-k="xss-datax-x9Qz7Kp2" data-ssl-case="xss-datax"></a></li>
+</ul>
+<p class="lab-note">9e/9f differ only by aria-label, so the builder puts the label into the stable value shown in the Selector field. The label is a payload; expected: shown as literal text there too.</p>
+<ul class="listing">
+  <li><a class="xss-lbl" id="$id:react" href="/products/xss-lbl" aria-label='clean link' data-k="xss-lbl-clean-x9Qz7Kp2" data-ssl-case="xss-lbl-clean"></a></li>
+  <li><a class="xss-lbl" id="$id:react" href="/products/xss-lbl" aria-label='z&quot;&gt;&lt;img src=x onerror=window.__x9d=1&gt;' data-k="xss-lbl-pay-x9Qz7Kp2" data-ssl-case="xss-lbl-pay"></a></li>
+</ul>
+</section>
+
 </main>
 </body>
 </html>
