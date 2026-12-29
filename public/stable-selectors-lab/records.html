@@ -97,36 +97,36 @@
 </section>
 
 <section class="lab-section" aria-labelledby="h-site"><h2 id="h-site">8. The site's own attribute names (AC-3800)</h2>
-<p class="lab-note">Saved names for this site: <code>qa-id, aria-expanded, data-state, aria-label</code>. No class, data-* word or name tells these links apart, and their React ids change on every load, so only the site value (check 4) can keep them. 8a and 8b must be kept. 8c to 8e use attributes whose value belongs to a state or a position, not to the element: phase 2 moves that value to another element.</p>
+<p class="lab-note">Saved names for this site: <code>qa-id, aria-expanded, data-state, aria-label</code>. No class, href, data-* word or name tells these links apart (data-k is a hashed case key, which the builder skips), and their React ids change on every load, so only the site value (check 4) can keep them. 8a and 8b must be kept. 8c to 8e use attributes whose value belongs to a state or a position, not to the element: phase 2 moves that value to another element.</p>
 <h3>8a. qa-id on the link</h3>
 <ul class="listing">
-  <li><a id="$id:react" href="#" qa-id="checkout" data-ssl-case="site-el-checkout"></a></li>
-  <li><a id="$id:react" href="#" qa-id="wishlist" data-ssl-case="site-el-wishlist"></a></li>
+  <li><a id="$id:react" href="/products/site-lab" qa-id="checkout" data-k="site-el-checkout-x9Qz7Kp2" data-ssl-case="site-el-checkout"></a></li>
+  <li><a id="$id:react" href="/products/site-lab" qa-id="wishlist" data-k="site-el-wishlist-x9Qz7Kp2" data-ssl-case="site-el-wishlist"></a></li>
 </ul>
 <h3>8b. qa-id on a wrapper</h3>
-<div qa-id="site-reviews"><ul class="listing"><li><a id="$id:react" href="#" data-ssl-case="site-anc-reviews"></a></li></ul></div>
-<div qa-id="site-faq"><ul class="listing"><li><a id="$id:react" href="#" data-ssl-case="site-anc-faq"></a></li></ul></div>
+<div qa-id="site-reviews"><ul class="listing"><li><a id="$id:react" href="/products/site-lab" data-k="site-anc-reviews-x9Qz7Kp2" data-ssl-case="site-anc-reviews"></a></li></ul></div>
+<div qa-id="site-faq"><ul class="listing"><li><a id="$id:react" href="/products/site-lab" data-k="site-anc-faq-x9Qz7Kp2" data-ssl-case="site-anc-faq"></a></li></ul></div>
 <h3>8c. aria-expanded (menu state): phase 2 opens the other menu</h3>
 <ul class="listing">
-  <li><a id="$id:react" href="#" aria-expanded="true" data-ssl-phase="1" data-ssl-case="site-exp-a"></a><a id="$id:react" href="#" aria-expanded="false" data-ssl-phase="2" data-ssl-case="site-exp-a"></a></li>
-  <li><a id="$id:react" href="#" aria-expanded="false" data-ssl-phase="1" data-ssl-case="site-exp-b"></a><a id="$id:react" href="#" aria-expanded="true" data-ssl-phase="2" data-ssl-case="site-exp-b"></a></li>
+  <li><a id="$id:react" href="/products/site-lab" aria-expanded="true" data-ssl-phase="1" data-k="site-exp-a-x9Qz7Kp2" data-ssl-case="site-exp-a"></a><a id="$id:react" href="/products/site-lab" aria-expanded="false" data-ssl-phase="2" data-k="site-exp-a-x9Qz7Kp2" data-ssl-case="site-exp-a"></a></li>
+  <li><a id="$id:react" href="/products/site-lab" aria-expanded="false" data-ssl-phase="1" data-k="site-exp-b-x9Qz7Kp2" data-ssl-case="site-exp-b"></a><a id="$id:react" href="/products/site-lab" aria-expanded="true" data-ssl-phase="2" data-k="site-exp-b-x9Qz7Kp2" data-ssl-case="site-exp-b"></a></li>
 </ul>
 <h3>8d. data-state (Radix accordion): phase 2 opens item B</h3>
 <ul class="listing">
-  <li data-state="open" data-ssl-phase="1"><a id="$id:radix" href="#" data-ssl-case="site-state-a"></a></li>
-  <li data-state="closed" data-ssl-phase="1"><a id="$id:radix" href="#" data-ssl-case="site-state-b"></a></li>
-  <li data-state="closed" data-ssl-phase="2"><a id="$id:radix" href="#" data-ssl-case="site-state-a"></a></li>
-  <li data-state="open" data-ssl-phase="2"><a id="$id:radix" href="#" data-ssl-case="site-state-b"></a></li>
-  <li data-state="closed"><a id="$id:radix" href="#" data-ssl-case="site-state-c"></a></li>
+  <li data-state="open" data-ssl-phase="1"><a id="$id:radix" href="/products/site-lab" data-k="site-state-a-x9Qz7Kp2" data-ssl-case="site-state-a"></a></li>
+  <li data-state="closed" data-ssl-phase="1"><a id="$id:radix" href="/products/site-lab" data-k="site-state-b-x9Qz7Kp2" data-ssl-case="site-state-b"></a></li>
+  <li data-state="closed" data-ssl-phase="2"><a id="$id:radix" href="/products/site-lab" data-k="site-state-a-x9Qz7Kp2" data-ssl-case="site-state-a"></a></li>
+  <li data-state="open" data-ssl-phase="2"><a id="$id:radix" href="/products/site-lab" data-k="site-state-b-x9Qz7Kp2" data-ssl-case="site-state-b"></a></li>
+  <li data-state="closed"><a id="$id:radix" href="/products/site-lab" data-k="site-state-c-x9Qz7Kp2" data-ssl-case="site-state-c"></a></li>
 </ul>
 <h3>8e. aria-label by position (carousel): phase 2 rotated the slides, the labels stayed in place</h3>
 <ul class="listing">
-  <li aria-label="1 / 3" data-ssl-phase="1"><a id="$id:react" href="#" data-ssl-case="site-slide-a"></a></li>
-  <li aria-label="2 / 3" data-ssl-phase="1"><a id="$id:react" href="#" data-ssl-case="site-slide-b"></a></li>
-  <li aria-label="3 / 3" data-ssl-phase="1"><a id="$id:react" href="#" data-ssl-case="site-slide-c"></a></li>
-  <li aria-label="1 / 3" data-ssl-phase="2"><a id="$id:react" href="#" data-ssl-case="site-slide-c"></a></li>
-  <li aria-label="2 / 3" data-ssl-phase="2"><a id="$id:react" href="#" data-ssl-case="site-slide-a"></a></li>
-  <li aria-label="3 / 3" data-ssl-phase="2"><a id="$id:react" href="#" data-ssl-case="site-slide-b"></a></li>
+  <li aria-label="1 / 3" data-ssl-phase="1"><a id="$id:react" href="/products/site-lab" data-k="site-slide-a-x9Qz7Kp2" data-ssl-case="site-slide-a"></a></li>
+  <li aria-label="2 / 3" data-ssl-phase="1"><a id="$id:react" href="/products/site-lab" data-k="site-slide-b-x9Qz7Kp2" data-ssl-case="site-slide-b"></a></li>
+  <li aria-label="3 / 3" data-ssl-phase="1"><a id="$id:react" href="/products/site-lab" data-k="site-slide-c-x9Qz7Kp2" data-ssl-case="site-slide-c"></a></li>
+  <li aria-label="1 / 3" data-ssl-phase="2"><a id="$id:react" href="/products/site-lab" data-k="site-slide-c-x9Qz7Kp2" data-ssl-case="site-slide-c"></a></li>
+  <li aria-label="2 / 3" data-ssl-phase="2"><a id="$id:react" href="/products/site-lab" data-k="site-slide-a-x9Qz7Kp2" data-ssl-case="site-slide-a"></a></li>
+  <li aria-label="3 / 3" data-ssl-phase="2"><a id="$id:react" href="/products/site-lab" data-k="site-slide-b-x9Qz7Kp2" data-ssl-case="site-slide-b"></a></li>
 </ul>
 </section>
 
