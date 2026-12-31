@@ -14,6 +14,7 @@ Hand-written cases live in `test/atomic-extended/cases/<category>.js` and are wr
 | tabs | 6 | 13 | 13 | 0 |
 | dialogs | 4 | 17 | 17 | 0 |
 | lists + breadcrumbs | 5 | 21 | 21 | 0 |
+| interactive (started) | 2 | 3 | 0 | 3 |
 | remaining (Text, Interactive, General, Landmarks, Forms, Carousels, popup-focus) | 126 | 0 | - | - |
 
 Every pass case in tables, tabs, dialogs, lists and breadcrumbs produces at least one passed node (not merely "nothing evaluated"), except `dialog-modal-discernible/pass/closed-dialog-unlabelled`, which deliberately checks that a hidden dialog is skipped.
@@ -39,6 +40,12 @@ Each finding is a fixture marked `knownIssue`. It runs as an expected failure, s
 5. **`page-meta-viewport-valid`: `user-scalable=0` not treated as disabling zoom.**
    Only the literal `no` is rejected; browsers treat `0` the same way.
    Fixture: `page-meta-viewport-valid/fail/user-scalable-zero.html`
+6. **`tabbable-mismatch`: unselected tabs with a roving `tabindex` flagged.**
+   Only the selected `role="tab"` is in the Tab order; the others have `tabindex="-1"` and are reached with the arrow keys. False positive, seen on a production store. Reproduces on `core-engine-auditor` 5.0.9.
+   Fixture: `tabbable-mismatch/pass/roving-tabindex-unselected-tabs.html`
+7. **`tabbable-mismatch` and `button-mismatch`: clickable container flagged although it holds a button.**
+   A review badge whose container is only a larger click area around a focusable, labelled `role="button"`. False positive, seen on a production store. Reproduces on `core-engine-auditor` 5.0.9.
+   Fixture: `{tabbable-mismatch,button-mismatch}/pass/review-badge-container-with-button-inside.html`
 
 Metadata fail cases for rules that fail by absence (no `<title>`, viewport or description) report no nodes, so they pin `"passedNodes": []` in the testconfig.
 

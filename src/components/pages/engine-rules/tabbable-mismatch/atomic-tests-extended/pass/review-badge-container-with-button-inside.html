@@ -1,0 +1,16 @@
+<!--testconfig
+    "testedClass": "Rules.TabbableMismatch",
+    "knownIssue": "Engine flags a clickable container even when it holds a focusable, labelled button for the same action.",
+    "expect": {
+        "failedNodes": []
+    }
+-->
+<!-- The clickable container is only a larger click area. The focusable, labelled button inside it does the same action. -->
+<div style="font-family:sans-serif">
+  <h3>Dark chocolate box</h3>
+  <div class="jdgm-widget jdgm-preview-badge" data-template="manual-installation" data-widget-name="preview_badge" style="display:inline-block;cursor:pointer" onclick="this.parentElement.querySelector('.reviews').hidden=false">
+    <span class="jdgm-prev-badge__stars" role="button" tabindex="0" aria-label="4.33 out of 5 stars. See all reviews" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">★★★★☆</span>
+    <span class="jdgm-prev-badge__text">6 reviews</span>
+  </div>
+  <p class="reviews" hidden>"Arrived quickly and tasted great."</p>
+</div>

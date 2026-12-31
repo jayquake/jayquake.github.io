@@ -159,6 +159,16 @@
       }
     ]
   },
+  "button-mismatch": {
+    "fail": [],
+    "pass": [
+      {
+        "name": "review-badge-container-with-button-inside",
+        "title": "Review badge container with button inside",
+        "fixture": "button-mismatch/extended/pass/review-badge-container-with-button-inside.html"
+      }
+    ]
+  },
   "dialog-modal-discernible": {
     "fail": [
       {
@@ -1076,6 +1086,21 @@
         "name": "product-tabs-complete",
         "title": "Product tabs complete",
         "fixture": "tab-panel-misuse/extended/pass/product-tabs-complete.html"
+      }
+    ]
+  },
+  "tabbable-mismatch": {
+    "fail": [],
+    "pass": [
+      {
+        "name": "roving-tabindex-unselected-tabs",
+        "title": "Roving tabindex unselected tabs",
+        "fixture": "tabbable-mismatch/extended/pass/roving-tabindex-unselected-tabs.html"
+      },
+      {
+        "name": "review-badge-container-with-button-inside",
+        "title": "Review badge container with button inside",
+        "fixture": "tabbable-mismatch/extended/pass/review-badge-container-with-button-inside.html"
       }
     ]
   },

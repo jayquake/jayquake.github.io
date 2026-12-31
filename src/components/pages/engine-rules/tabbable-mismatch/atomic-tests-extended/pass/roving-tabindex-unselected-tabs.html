@@ -1,0 +1,24 @@
+<!--testconfig
+    "testedClass": "Rules.TabbableMismatch",
+    "knownIssue": "Engine flags every unselected role=tab with tabindex=-1, with no exception for a roving tabindex.",
+    "expect": {
+        "failedNodes": []
+    }
+-->
+<!-- ARIA tabs pattern: only the selected tab is in the Tab order. The others have a negative tabindex and are reached with the arrow keys. -->
+<style>
+  .product-tabs { font-family: sans-serif; max-width: 640px; }
+  .product-tabs-nav { display: flex; gap: 4px; border-bottom: 2px solid #ccd; }
+  .product-tab-btn { padding: 8px 16px; border: 1px solid #ccd; border-bottom: none; background: #eef; color: #222; font-weight: bold; cursor: pointer; }
+  .product-tab-btn[aria-selected="true"] { background: #fff; border-top: 4px solid #2474d6; }
+</style>
+<div class="product-tabs">
+  <div class="product-tabs-nav" role="tablist" aria-label="Product information">
+    <button role="tab" aria-selected="true" aria-controls="panel-description" id="btn-tab-description" class="product-tab-btn" tabindex="0" onkeydown="const t=[...this.parentElement.children],i=t.indexOf(this),n={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:t.length-1}[event.key];if(n===undefined)return;event.preventDefault();t[(n+t.length)%t.length].focus()" onclick="const panels=this.closest('.product-tabs').querySelectorAll('[role=tabpanel]');[...this.parentElement.children].forEach((t,i)=>{const on=t===this;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;panels[i].hidden=!on})">Description</button>
+    <button role="tab" aria-selected="false" aria-controls="panel-nutrition" id="btn-tab-nutrition" class="product-tab-btn" tabindex="-1" onkeydown="const t=[...this.parentElement.children],i=t.indexOf(this),n={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:t.length-1}[event.key];if(n===undefined)return;event.preventDefault();t[(n+t.length)%t.length].focus()" onclick="const panels=this.closest('.product-tabs').querySelectorAll('[role=tabpanel]');[...this.parentElement.children].forEach((t,i)=>{const on=t===this;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;panels[i].hidden=!on})">Nutrition</button>
+    <button role="tab" aria-selected="false" aria-controls="panel-ingredients" id="btn-tab-ingredients" class="product-tab-btn" tabindex="-1" onkeydown="const t=[...this.parentElement.children],i=t.indexOf(this),n={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:t.length-1}[event.key];if(n===undefined)return;event.preventDefault();t[(n+t.length)%t.length].focus()" onclick="const panels=this.closest('.product-tabs').querySelectorAll('[role=tabpanel]');[...this.parentElement.children].forEach((t,i)=>{const on=t===this;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;panels[i].hidden=!on})">Ingredients</button>
+  </div>
+  <div id="panel-description" role="tabpanel" aria-labelledby="btn-tab-description" tabindex="0"><p>A box of 12 dark chocolates.</p></div>
+  <div id="panel-nutrition" role="tabpanel" aria-labelledby="btn-tab-nutrition" tabindex="0" hidden><p>Energy per 100 g: 540 kcal.</p></div>
+  <div id="panel-ingredients" role="tabpanel" aria-labelledby="btn-tab-ingredients" tabindex="0" hidden><p>Cocoa mass, sugar, cocoa butter.</p></div>
+</div>
